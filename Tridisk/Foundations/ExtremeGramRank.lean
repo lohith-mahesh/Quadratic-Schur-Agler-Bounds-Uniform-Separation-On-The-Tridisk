@@ -112,13 +112,12 @@ theorem exists_rankBound_quadraticGram_maximizer {d : ℕ} (A : Fin d → Fin d 
   rintro _ ⟨L, hL, rfl⟩
   exact ENNReal.ofReal_le_ofReal (hmax L hL)
 
-/-- For at most four variables, dimension at most four attains the quadratic
-Schur–Agler norm. The actual constructed tuple has a middle grade of size at most two. -/
-theorem exists_small_quadratic_maximizingTuple {d : ℕ} (hd : d ≤ 4)
+/-- In at most four variables, the bilinear optimum is attained by
+columns with at most two complex entries. -/
+theorem exists_small_quadratic_maximizingPairing {d : ℕ} (hd : d ≤ 4)
     (A : Fin d → Fin d → ℂ) :
-    ∃ r ≤ 2, ∃ T : ContractionTuple d (ThreeGradeSpace (Fin r)),
-      schurAglerNorm (quadraticPolynomial A) =
-        ENNReal.ofReal ‖evaluate (quadraticPolynomial A) T‖ := by
+    ∃ r ≤ 2, ∃ u : Fin d → Fin r → ℂ, (∀ i, ∑ k, ‖u i k‖ ^ 2 ≤ 1) ∧
+      schurAglerNorm (quadraticPolynomial A) = ENNReal.ofReal ‖quadraticPairing A u‖ := by
   obtain ⟨K, hK, hr, hnorm⟩ := exists_rankBound_quadraticGram_maximizer A
   obtain ⟨F, _, hF, _⟩ := exists_fullColumnFactor_of_posSemidef hK.1
   let u (i : Fin d) (k : Fin K.rank) : ℂ := ⟨F (.inl i) k, F (.inr i) k⟩
@@ -136,10 +135,22 @@ theorem exists_small_quadratic_maximizingTuple {d : ℕ} (hd : d ≤ 4)
     have hp : 3 * 4 ≤ K.rank * (K.rank + 1) :=
       Nat.mul_le_mul h₃ (Nat.succ_le_succ h₃)
     omega
-  refine ⟨K.rank, hsize, varopoulosTuple u hu, ?_⟩
-  apply le_antisymm ?_ (evaluation_le_schurAglerNorm _ _)
-  rw [hnorm, norm_evaluate_quadraticPolynomial_varopoulosTuple]
+  refine ⟨K.rank, hsize, u, hu, ?_⟩
+  apply le_antisymm ?_ (quadraticPairing_le_schurAglerNorm A u hu)
+  rw [hnorm]
   conv_lhs => rw [← hGram, realGramScore_eq_re_pairing]
   exact ENNReal.ofReal_le_ofReal (Complex.re_le_norm _)
+
+/-- For at most four variables, dimension at most four attains the quadratic
+Schur–Agler norm. The actual constructed tuple has a middle grade of size at most two. -/
+theorem exists_small_quadratic_maximizingTuple {d : ℕ} (hd : d ≤ 4)
+    (A : Fin d → Fin d → ℂ) :
+    ∃ r ≤ 2, ∃ T : ContractionTuple d (ThreeGradeSpace (Fin r)),
+      schurAglerNorm (quadraticPolynomial A) =
+        ENNReal.ofReal ‖evaluate (quadraticPolynomial A) T‖ := by
+  obtain ⟨r, hr, u, hu, hnorm⟩ := exists_small_quadratic_maximizingPairing hd A
+  refine ⟨r, hr, varopoulosTuple u hu, ?_⟩
+  rw [norm_evaluate_quadraticPolynomial_varopoulosTuple]
+  exact hnorm
 
 end Tridisk

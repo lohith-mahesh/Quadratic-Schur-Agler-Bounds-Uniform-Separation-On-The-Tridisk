@@ -102,3 +102,5 @@ import Tridisk.Certificates.EpsilonSlopeAnalytic
 import Tridisk.Homogeneous.CertifiedSharpBound
 import Tridisk.FiniteMoments.PinnedConvergence
 import Tridisk.FiniteMoments.PinnedCorners
+import Tridisk.MixedDegree.UnrestrictedBounds
+import Tridisk.MixedDegree.SymmetricRepresentation
