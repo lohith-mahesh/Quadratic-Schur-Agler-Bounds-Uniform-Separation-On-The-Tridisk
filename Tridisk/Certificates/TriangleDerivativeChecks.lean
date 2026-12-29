@@ -89,7 +89,7 @@ private def G (x e : IntervalJet) : Option IntervalJet := do
   F (sub M (m (c 2) x)) (add M x) d
 
 /-- Interpret the same expression in exact real jets. -/
-private noncomputable def realF (h a d : TwoJet ℝ) : TwoJet ℝ :=
+noncomputable def realF (h a d : TwoJet ℝ) : TwoJet ℝ :=
   let k' := (Real.sqrt 13 - 3) / 4
   let ℓ' := Real.sqrt (2 * k' - k' ^ 2)
   let R := (TwoJet.const ((1 : ℤ) : ℝ)).add ((h.mul h).neg)
@@ -103,7 +103,7 @@ private noncomputable def realF (h a d : TwoJet ℝ) : TwoJet ℝ :=
   let w := (j.mul j).mul R.recip
   t.add ((b.mul ((d.add (a.mul a).neg).add w.neg)).neg)
 
-private theorem realF_valid {h a d : ℝ → ℝ → TwoJet ℝ} {x y : ℝ}
+theorem realF_valid {h a d : ℝ → ℝ → TwoJet ℝ} {x y : ℝ}
     (hh : TwoJet.ValidAt h x y) (ha : TwoJet.ValidAt a x y) (hd : TwoJet.ValidAt d x y)
     (hR : 1 - (h x y).value ^ 2 ≠ 0)
     (hD : let k' := (Real.sqrt 13 - 3) / 4
@@ -216,7 +216,7 @@ private theorem F_encloses {h a d q : IntervalJet} {H A D : TwoJet ℝ}
           (m_encloses hb (sub_encloses (sub_encloses hd (m_encloses ha ha))
             (quot_encloses (m_encloses hj hj) hR hw).1))
 
-private noncomputable def realG (x e : TwoJet ℝ) : TwoJet ℝ :=
+noncomputable def realG (x e : TwoJet ℝ) : TwoJet ℝ :=
   let M := ((TwoJet.const ((1 : ℤ) : ℝ)).add e.neg).mul (TwoJet.const ((3 : ℤ) : ℝ)).recip
   let δ := e.mul (TwoJet.const ((32 : ℤ) : ℝ)).recip
   let d := (((TwoJet.const (1 / 3)).add δ).add
@@ -276,7 +276,7 @@ private def passes (t : Test) (j : IntervalJet) : Bool :=
   | .epsilonSlope => decide ((rat 3 1000).upper < j.dy.lower)
   | .mixedCurvature => decide (-2 * scale < j.dxy.lower ∧ j.dxy.upper < 2 * scale)
 
-private def accept (t : Test) (B : Box 3) : Bool :=
+def accept (t : Test) (B : Box 3) : Bool :=
   (testedJet t B).any (passes t)
 
 /-- Exact real jet associated to the inputs of each of the five tests. -/
@@ -346,7 +346,7 @@ private theorem passes_sound (t : Test) {j : IntervalJet} {z : TwoJet ℝ}
     exact ⟨by simpa using exact_lower hj.2.2.2.2.1 (natR (-2)) hb.1,
       by simpa using exact_upper hj.2.2.2.2.1 (natR 2) hb.2⟩
 
-private theorem accept_sound (t : Test) {B : Box 3} {x : Fin 3 → ℝ}
+theorem accept_sound (t : Test) {B : Box 3} {x : Fin 3 → ℝ}
     (h : accept t B = true) (hx : B.Encloses scale x) : JetBounds t (realJet t x) := by
   cases he : testedJet t B with
   | none => simp [accept, he] at h
@@ -360,13 +360,68 @@ def initialBox : Test → Box 3
   | .innerCurvature => ![input (-4) 4 1000, input 0 35 1000, rat 0]
   | .epsilonSlope | .mixedCurvature => ![rat 0, input 0 35 1000, rat 0]
 
-private def splitAxis (B : Box 3) : Fin 3 :=
+private theorem input_encloses {l u b : ℤ} {x : ℝ} (hb : 0 < b)
+    (hx : (l : ℝ) / b ≤ x ∧ x ≤ (u : ℝ) / b) :
+    (input l u b).Encloses scale x := by
+  have hs : (0 : ℝ) ≤ scale := by exact_mod_cast scale_pos.le
+  exact ⟨(Interval.encloses_rational scale l b hb).1.trans (mul_le_mul_of_nonneg_left hx.1 hs),
+    (mul_le_mul_of_nonneg_left hx.2 hs).trans (Interval.encloses_rational scale u b hb).2⟩
+
+theorem initial_monotonicity_encloses {h a d : ℝ}
+    (hh : h ∈ Set.Icc (321/1000 : ℝ) (358/1000))
+    (ha : a ∈ Set.Icc (321/1000 : ℝ) (340/1000))
+    (hd : d ∈ Set.Icc (221/1000 : ℝ) (468/1000)) :
+    Box.Encloses (initialBox .monotonicity) scale ![h, a, d] := by
+  intro i
+  fin_cases i
+  · exact input_encloses (by decide : 0 < (1000 : ℤ)) (by simpa using hh)
+  · exact input_encloses (by decide : 0 < (1000 : ℤ)) (by simpa using ha)
+  · exact input_encloses (by decide : 0 < (1000 : ℤ)) (by simpa using hd)
+
+private theorem zero_input_encloses : (rat 0).Encloses scale (0 : ℝ) := by
+  simpa [rat] using Interval.encloses_rational scale 0 1 (by decide)
+
+theorem initial_broadCurvature_encloses {x ε : ℝ}
+    (hx : x ∈ Set.Icc (-12/1000 : ℝ) (6/1000))
+    (hε : ε ∈ Set.Icc (0 : ℝ) (35/1000)) :
+    Box.Encloses (initialBox .broadCurvature) scale ![x, ε, 0] := by
+  intro i
+  fin_cases i
+  · exact input_encloses (by decide : 0 < (1000 : ℤ)) (by simpa using hx)
+  · exact input_encloses (by decide : 0 < (1000 : ℤ)) (by simpa using hε)
+  · exact zero_input_encloses
+
+theorem initial_innerCurvature_encloses {x ε : ℝ}
+    (hx : x ∈ Set.Icc (-4/1000 : ℝ) (4/1000))
+    (hε : ε ∈ Set.Icc (0 : ℝ) (35/1000)) :
+    Box.Encloses (initialBox .innerCurvature) scale ![x, ε, 0] := by
+  intro i
+  fin_cases i
+  · exact input_encloses (by decide : 0 < (1000 : ℤ)) (by simpa using hx)
+  · exact input_encloses (by decide : 0 < (1000 : ℤ)) (by simpa using hε)
+  · exact zero_input_encloses
+
+theorem initial_epsilonSlope_encloses {ε : ℝ}
+    (hε : ε ∈ Set.Icc (0 : ℝ) (35/1000)) :
+    Box.Encloses (initialBox .epsilonSlope) scale ![0, ε, 0] := by
+  intro i
+  fin_cases i
+  · exact zero_input_encloses
+  · exact input_encloses (by decide : 0 < (1000 : ℤ)) (by simpa using hε)
+  · exact zero_input_encloses
+
+theorem initial_mixedCurvature_encloses {ε : ℝ}
+    (hε : ε ∈ Set.Icc (0 : ℝ) (35/1000)) :
+    Box.Encloses (initialBox .mixedCurvature) scale ![0, ε, 0] :=
+  initial_epsilonSlope_encloses hε
+
+def splitAxis (B : Box 3) : Fin 3 :=
   let width (i : Fin 3) := (B i).upper - (B i).lower
   if width 1 ≤ width 0 then
     if width 2 ≤ width 0 then 0 else 2
   else if width 2 ≤ width 1 then 1 else 2
 
-private def acceptedLeaves (t : Test) : ℕ → Box 3 → Option ℕ
+def acceptedLeaves (t : Test) : ℕ → Box 3 → Option ℕ
   | 0, B => if accept t B then some 1 else none
   | n + 1, B => if accept t B then some 1 else do
     let i := splitAxis B

@@ -15,6 +15,17 @@ import Tridisk.Homogeneous.EquilateralUpper
 import Tridisk.Homogeneous.SupportingFunctional
 import Tridisk.Homogeneous.SymmetricProfileMaximum
 import Tridisk.Homogeneous.EquilateralOrbit
+import Tridisk.Homogeneous.DegenerateGramCases
+import Tridisk.Homogeneous.RankTwoWitness
+import Tridisk.Homogeneous.TakagiNormalForm
+import Tridisk.Homogeneous.Brickman
+import Tridisk.Homogeneous.RealLeadingPhase
+import Tridisk.Homogeneous.RealLeadingExpansion
+import Tridisk.Homogeneous.TorusTriangles
+import Tridisk.Homogeneous.BalancedPlaneEdges
+import Tridisk.Homogeneous.TriangleCurvature
+import Tridisk.Homogeneous.TriangleMassBalance
+import Tridisk.Certificates.TriangleDerivativeIdentification
 import Tridisk.FiniteMoments.FejerApproximation
 import Tridisk.FiniteMoments.StrictFejerSeries
 import Tridisk.FiniteMoments.HolomorphicCoefficientTests
@@ -25,5 +36,6 @@ import Tridisk.Certificates.DyadicIntervals
 import Tridisk.Certificates.IntervalExpressions
 import Tridisk.Certificates.IntervalJets
 import Tridisk.Certificates.TriangleDerivativeChecks
+import Tridisk.Certificates.BalancedPlane
 import Tridisk.Certificates.PinnedDualChecks
 import Tridisk.UniformQuotient.RankOrders
