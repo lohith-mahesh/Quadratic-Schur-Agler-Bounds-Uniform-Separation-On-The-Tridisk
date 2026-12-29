@@ -5,10 +5,12 @@ import Tridisk.Foundations.StrictContractions
 import Tridisk.Foundations.Constants
 import Tridisk.Foundations.QuadraticRealization
 import Tridisk.Foundations.RealGramMaximum
-import Tridisk.Foundations.RealGramWeakDual
-import Tridisk.Foundations.SingleColumnNorm
+import Tridisk.Foundations.RealGramDuality
+import Tridisk.Foundations.RankOneGram
 import Tridisk.Homogeneous.QuadraticLowerBound
-import Tridisk.FiniteMoments.GramRealization
+import Tridisk.Homogeneous.EquilateralUpper
+import Tridisk.Homogeneous.SupportingFunctional
+import Tridisk.FiniteMoments.GramMaximum
 import Tridisk.Certificates.DyadicIntervals
 import Tridisk.Certificates.PinnedDualChecks
 import Tridisk.UniformQuotient.RankOrders

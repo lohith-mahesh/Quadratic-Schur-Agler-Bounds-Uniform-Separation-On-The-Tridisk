@@ -64,7 +64,7 @@ theorem isCompact_quadraticGrams (d : ℕ) : IsCompact {K : RealMatrix d | IsQua
   intro i _ j _
   exact abs_le.mp (realGram_abs_le_one u hu i j)
 
-private theorem continuous_realGramScore {d : ℕ} (A : Fin d → Fin d → ℂ) :
+theorem continuous_realGramScore {d : ℕ} (A : Fin d → Fin d → ℂ) :
     Continuous (realGramScore A) := by
   change Continuous (fun K : RealMatrix d => ∑ i, ∑ j,
     ((A i j).re * (K (.inl i) (.inl j) - K (.inr i) (.inr j)) -

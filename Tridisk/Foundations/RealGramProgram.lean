@@ -22,7 +22,7 @@ theorem realGramScore_le_realGramNorm {d : ℕ} (A : Fin d → Fin d → ℂ)
     ENNReal.ofReal (realGramScore A K) ≤ realGramNorm A :=
   le_sSup ⟨K, hK, rfl⟩
 
-private theorem quadraticPairing_rotate {d : ℕ} {ι : Type} [Fintype ι]
+theorem quadraticPairing_rotate {d : ℕ} {ι : Type} [Fintype ι]
     (A : Fin d → Fin d → ℂ) (u : Fin d → ι → ℂ) (r : ℂ) :
     quadraticPairing A (fun i k => r * u i k) = r ^ 2 * quadraticPairing A u := by
   have h (i j : Fin d) :
@@ -34,7 +34,7 @@ private theorem quadraticPairing_rotate {d : ℕ} {ι : Type} [Fintype ι]
   simp only [quadraticPairing, h]
   simp_rw [mul_left_comm (A _ _), ← Finset.mul_sum]
 
-private theorem exists_square_phase (z : ℂ) :
+theorem exists_square_phase (z : ℂ) :
     ∃ r : ℂ, ‖r‖ = 1 ∧ (r ^ 2 * z).re = ‖z‖ := by
   by_cases hz : z = 0
   · exact ⟨1, norm_one, by simp [hz]⟩
