@@ -5,12 +5,12 @@ import Mathlib.Algebra.BigOperators.Fin
 
 namespace Tridisk
 
-private noncomputable def scalarOperator : ℂ →+* Operator ℂ := algebraMap ℂ (Operator ℂ)
+noncomputable def scalarOperator : ℂ →+* Operator ℂ := algebraMap ℂ (Operator ℂ)
 
-private theorem scalarOperator_norm (c : ℂ) : ‖scalarOperator c‖ = ‖c‖ := by
+theorem scalarOperator_norm (c : ℂ) : ‖scalarOperator c‖ = ‖c‖ := by
   rw [scalarOperator, Algebra.algebraMap_eq_smul_one, norm_smul, norm_one, mul_one]
 
-private noncomputable def scalarTuple {d : ℕ} (z : ClosedPolydisk d) :
+noncomputable def scalarTuple {d : ℕ} (z : ClosedPolydisk d) :
     ContractionTuple d ℂ where
   operator i := scalarOperator (z.val i)
   contractive i := by rw [scalarOperator_norm]; exact z.property i
@@ -18,6 +18,11 @@ private noncomputable def scalarTuple {d : ℕ} (z : ClosedPolydisk d) :
     change scalarOperator (z.val i) * scalarOperator (z.val j) =
       scalarOperator (z.val j) * scalarOperator (z.val i)
     rw [← map_mul, ← map_mul, mul_comm]
+
+theorem scalarTuple_strict {d : ℕ} (z : ClosedPolydisk d)
+    (hz : ∀ i, ‖z.val i‖ < 1) (i : Fin d) : ‖(scalarTuple z).operator i‖ < 1 := by
+  change ‖scalarOperator (z.val i)‖ < 1
+  simpa only [scalarOperator_norm] using hz i
 
 theorem evaluate_scalarTuple {d : ℕ} (p : Polynomial d) (z : ClosedPolydisk d) :
     evaluate p (scalarTuple z) = scalarOperator (MvPolynomial.eval z.val p) := by
