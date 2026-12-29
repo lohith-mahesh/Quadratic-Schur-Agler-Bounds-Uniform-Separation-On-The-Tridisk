@@ -15,10 +15,10 @@ open scoped Matrix ComplexOrder
 
 variable {d N : ℕ} {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-private noncomputable def asFinsupp (m : Exponent d) : Fin d →₀ ℕ :=
+noncomputable def asFinsupp (m : Exponent d) : Fin d →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm m
 
-@[simp] private theorem asFinsupp_apply (m : Exponent d) (i : Fin d) :
+@[simp] theorem asFinsupp_apply (m : Exponent d) (i : Fin d) :
     asFinsupp m i = m i :=
   congrFun (Finsupp.equivFunOnFinite.apply_symm_apply m) i
 
@@ -55,20 +55,20 @@ theorem monomialOrbit_add_coordinate (T : ContractionTuple d E) (v : E)
   change evaluationHom T (MvPolynomial.X i * MvPolynomial.monomial (asFinsupp a) 1) v = _
   rw [map_mul, evaluationHom_X, ContinuousLinearMap.mul_apply, one_mul]
 
-private noncomputable def orbitMap (N : ℕ) (T : ContractionTuple d E) (v : E) :
+noncomputable def orbitMap (N : ℕ) (T : ContractionTuple d E) (v : E) :
     Vectors d N →ₗ[ℂ] E :=
   ∑ a : DegreeBall d N, (LinearMap.proj a).smulRight (monomialOrbit T v a.val)
 
-private theorem orbitMap_apply (T : ContractionTuple d E) (v : E) (x : Vectors d N) :
+theorem orbitMap_apply (T : ContractionTuple d E) (v : E) (x : Vectors d N) :
     orbitMap N T v x = ∑ a : DegreeBall d N, x a • monomialOrbit T v a.val := by
   simp [orbitMap, LinearMap.sum_apply]
 
-private theorem orbitMap_single (T : ContractionTuple d E) (v : E)
+theorem orbitMap_single (T : ContractionTuple d E) (v : E)
     (a : DegreeBall d N) (c : ℂ) [DecidableEq (DegreeBall d N)] :
     orbitMap N T v (Pi.single a c) = c • monomialOrbit T v a.val := by
   simp [orbitMap_apply, Pi.single_apply, ite_smul]
 
-private theorem vectorShift_single (i : Fin d) (a : DegreeBall d N) (c : ℂ)
+theorem vectorShift_single (i : Fin d) (a : DegreeBall d N) (c : ℂ)
     [DecidableEq (DegreeBall d N)] :
     vectorShift N i (Pi.single a c) =
       match advance a (coordinate i) with
@@ -148,7 +148,7 @@ theorem orbitGram_feasible (T : ContractionTuple d E) (v : E)
     rw [← RCLike.ofReal_pow, ← RCLike.ofReal_pow, ← RCLike.ofReal_sub, RCLike.ofReal_nonneg]
     exact sub_nonneg.mpr (pow_le_pow_left₀ (norm_nonneg _) hle _)
 
-private theorem evalHom_monomial_eq_smul (T : ContractionTuple d E)
+theorem evalHom_monomial_eq_smul (T : ContractionTuple d E)
     (a : Fin d →₀ ℕ) (c : ℂ) :
     evaluationHom T (MvPolynomial.monomial a c) =
       c • evaluationHom T (MvPolynomial.monomial a 1) := by

@@ -100,3 +100,5 @@ import Tridisk.Certificates.MonotonicityCertificate
 import Tridisk.Certificates.BroadCurvatureCertificate
 import Tridisk.Certificates.EpsilonSlopeAnalytic
 import Tridisk.Homogeneous.CertifiedSharpBound
+import Tridisk.FiniteMoments.PinnedConvergence
+import Tridisk.FiniteMoments.PinnedCorners

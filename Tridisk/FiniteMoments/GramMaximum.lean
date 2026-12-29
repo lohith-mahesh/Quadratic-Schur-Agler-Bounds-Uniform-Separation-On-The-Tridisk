@@ -20,7 +20,7 @@ private theorem continuous_gramForm (x : Vectors d N) :
     Continuous fun G : Gram d N => star x ⬝ᵥ G *ᵥ x :=
   continuous_const.matrix_dotProduct (continuous_id.matrix_mulVec continuous_const)
 
-private theorem psd_set_closed : IsClosed {G : Gram d N | G.PosSemidef} := by
+theorem psd_set_closed : IsClosed {G : Gram d N | G.PosSemidef} := by
   have heq : {G : Gram d N | G.PosSemidef} =
       {G | Gᴴ = G} ∩ ⋂ x : Vectors d N, {G | 0 ≤ star x ⬝ᵥ G *ᵥ x} := by
     ext G
