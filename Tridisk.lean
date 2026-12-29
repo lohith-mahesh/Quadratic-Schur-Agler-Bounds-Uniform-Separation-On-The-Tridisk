@@ -17,5 +17,6 @@ import Tridisk.FiniteMoments.StrictFejerSeries
 import Tridisk.Certificates.DyadicIntervals
 import Tridisk.Certificates.IntervalExpressions
 import Tridisk.Certificates.IntervalJets
+import Tridisk.Certificates.TriangleDerivativeChecks
 import Tridisk.Certificates.PinnedDualChecks
 import Tridisk.UniformQuotient.RankOrders

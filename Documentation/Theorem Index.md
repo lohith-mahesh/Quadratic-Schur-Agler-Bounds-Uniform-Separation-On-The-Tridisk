@@ -106,8 +106,23 @@ These declarations are smaller than the corresponding numbered results. Status i
 | `UniformQuotient.RankOrders` | Pairwise digit-order sums and the bound of n on the length of a sequence increasing in both ranks. The nilpotent shifts and uniform quotient remain pending. |
 | `Certificates.DyadicIntervals` | Exact rational membership, addition and subtraction at a common denominator, and coverage by a tree of one-dimensional splits. The fixed-scale real, complex, and multi-dimensional extensions are checked below. |
 | `Certificates.IntervalArithmetic`, `Certificates.IntervalBoxes`, and `Certificates.IntervalExpressions` | Outward rounding for rational inputs, four-endpoint multiplication, squares, positive reciprocals, and nonnegative square roots. Complex products and squared modulus enclose their real values. Accepted subdivisions guarantee positivity on the whole parent box. |
-| `Certificates.SecondOrderJets` and `Certificates.IntervalJets` | Analytic product and reciprocal rules for the two first and three second derivative entries, and sound enclosure by the fixed-scale integer implementation. This does not yet certify any of the specific derivative domains in A.2. |
+| `Certificates.SecondOrderJets` and `Certificates.IntervalJets` | Analytic product and reciprocal rules for the two first and three second derivative entries, and sound enclosure by the fixed-scale integer implementation. The fixed-domain traversal is recorded separately below. |
+| `Certificates.TriangleDerivativeChecks` | Exact traversal for all five Appendix A.2 domains. Lean proves that a successful traversal implies the real-jet inequalities throughout each parent box. Executable evaluation reproduces all five accepted-leaf counts; whole-traversal kernel certificates and the remaining identification of the jets with the manuscript derivatives are pending. |
 | `Certificates.PinnedDualChecks` | Exact integer pivot acceptance for both pinned dual examples. The implication from computed pivots to positive definiteness and then to the norm is pending. |
+
+## Executable triangle regression
+
+The check is executable without adding any trusted computation to the theorems. For a regression, evaluate the following in Lean with the project loaded:
+
+```lean
+import Tridisk.Certificates.TriangleDerivativeChecks
+open Tridisk.Certificates.TriangleDerivativeChecks
+
+#eval [check .monotonicity, check .broadCurvature, check .innerCurvature,
+  check .epsilonSlope, check .mixedCurvature]
+```
+
+The expected counts are `[some 429, some 758, some 251, some 1888, some 81]`. This evaluation is not a proof of the five traversal premises.
 
 ## Completion criteria
 
