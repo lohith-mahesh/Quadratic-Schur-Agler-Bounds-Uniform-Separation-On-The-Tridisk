@@ -106,4 +106,40 @@ theorem exists_posSemidef_identity_perturbations {r : ℕ}
   refine ⟨t, ht, hd t (abs_of_pos ht), ?_⟩
   simpa [neg_smul, sub_eq_add_neg] using hd (-t) (by simp [abs_of_pos ht])
 
+
+/-- The same dimension count for a pair of independent symmetric blocks. -/
+theorem exists_paired_hermitian_perturbation {r s d : ℕ}
+    (L : (Matrix (Fin r) (Fin r) ℝ × Matrix (Fin s) (Fin s) ℝ) →ₗ[ℝ] (Fin d → ℝ))
+    (h : d < r * (r + 1) / 2 + s * (s + 1) / 2) :
+    ∃ D : Matrix (Fin r) (Fin r) ℝ, ∃ E : Matrix (Fin s) (Fin s) ℝ,
+      (D, E) ≠ 0 ∧ D.IsHermitian ∧ E.IsHermitian ∧ L (D, E) = 0 := by
+  let T (k : ℕ) : (Triangle k → ℝ) →ₗ[ℝ] Matrix (Fin k) (Fin k) ℝ :=
+    { toFun := triangleMatrix
+      map_add' := fun x y => by ext i j; by_cases h : i ≤ j <;> simp [triangleMatrix, h]
+      map_smul' := fun a x => by ext i j; by_cases h : i ≤ j <;> simp [triangleMatrix, h] }
+  let U := (T r).prodMap (T s)
+  let M := L.comp U
+  have hn : ¬ Function.Injective M := by
+    intro hinj
+    have hc := LinearMap.finrank_le_finrank_of_injective hinj
+    simp only [Module.finrank_prod, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hc
+    have hr := card_triangle_twice r
+    have hs := card_triangle_twice s
+    omega
+  obtain ⟨x, y, hxy, hne⟩ := Function.not_injective_iff.mp hn
+  refine ⟨T r (x.1-y.1), T s (x.2-y.2), ?_, triangleMatrix_hermitian _, triangleMatrix_hermitian _, ?_⟩
+  · intro he
+    apply hne
+    apply Prod.ext
+    · apply sub_eq_zero.mp
+      apply triangleMatrix_injective
+      change T r (x.1-y.1) = T r 0
+      simpa using congrArg Prod.fst he
+    · apply sub_eq_zero.mp
+      apply triangleMatrix_injective
+      change T s (x.2-y.2) = T s 0
+      simpa using congrArg Prod.snd he
+  · change M (x-y) = 0
+    rw [map_sub, hxy, sub_self]
+
 end Tridisk

@@ -21,3 +21,5 @@ See the [Theorem Index](Documentation/Theorem%20Index.md) for each manuscript st
 ## Credits
 
 The theorem index tracks the cited ingredients used by the manuscript. The joint-range convexity theorem is due to L. Brickman, [On the field of values of a matrix](https://doi.org/10.1090/S0002-9939-1961-0122827-1). The three-digit rank construction used in the nilpotent witness argument is due to S. K. Ray, [arXiv:2612.33651v1](https://arxiv.org/abs/2612.33651v1). The equilateral witness and its symmetric-family value are due to A. Grinshpan, D. S. Kaliuzhnyi-Verbovetskyi, and H. J. Woerdeman, [Remark 6.2](https://doi.org/10.1007/s11785-012-0262-6).
+
+The triangle construction for the bilinear moments in Section 6 follows Continuable Intelligence, [The quadratic von Neumann constant of triples of real Varopoulos operators](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/tree/2185e6dfbf6b2d7a5f1c774fdcbbd717f4c3d009/problems/varopoulos-quadratic-constant). The Hermitian covariance bounds and the matrix-level compression are proved separately.
