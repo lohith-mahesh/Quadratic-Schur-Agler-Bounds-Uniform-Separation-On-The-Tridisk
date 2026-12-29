@@ -18,6 +18,8 @@ import Tridisk.Homogeneous.EquilateralOrbit
 import Tridisk.FiniteMoments.FejerApproximation
 import Tridisk.FiniteMoments.StrictFejerSeries
 import Tridisk.FiniteMoments.HolomorphicCoefficientTests
+import Tridisk.FiniteMoments.HolomorphicMonomialSeries
+import Tridisk.FiniteMoments.HolomorphicDiskAndBidisk
 import Tridisk.FiniteMoments.FiniteDimensionalTests
 import Tridisk.Certificates.DyadicIntervals
 import Tridisk.Certificates.IntervalExpressions
