@@ -4,9 +4,11 @@ import Tridisk.Foundations.TorusMaximum
 import Tridisk.Foundations.StrictContractions
 import Tridisk.Foundations.Constants
 import Tridisk.Foundations.QuadraticRealization
-import Tridisk.Foundations.QuadraticVariational
+import Tridisk.Foundations.RealGramMaximum
+import Tridisk.Foundations.RealGramWeakDual
+import Tridisk.Foundations.SingleColumnNorm
 import Tridisk.Homogeneous.QuadraticLowerBound
-import Tridisk.FiniteMoments.GramDescent
+import Tridisk.FiniteMoments.GramRealization
 import Tridisk.Certificates.DyadicIntervals
 import Tridisk.Certificates.PinnedDualChecks
 import Tridisk.UniformQuotient.RankOrders
