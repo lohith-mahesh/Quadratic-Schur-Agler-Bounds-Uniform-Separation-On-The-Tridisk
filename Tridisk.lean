@@ -11,7 +11,11 @@ import Tridisk.Foundations.RankOneGram
 import Tridisk.Homogeneous.QuadraticLowerBound
 import Tridisk.Homogeneous.EquilateralUpper
 import Tridisk.Homogeneous.SupportingFunctional
+import Tridisk.Homogeneous.EquilateralOrbit
 import Tridisk.FiniteMoments.FejerApproximation
+import Tridisk.FiniteMoments.StrictFejerSeries
 import Tridisk.Certificates.DyadicIntervals
+import Tridisk.Certificates.IntervalExpressions
+import Tridisk.Certificates.IntervalJets
 import Tridisk.Certificates.PinnedDualChecks
 import Tridisk.UniformQuotient.RankOrders
