@@ -74,7 +74,8 @@ These declarations are smaller than the corresponding numbered results. None of 
 | `Foundations.ScalarTests` | One-dimensional scalar tuples agree with scalar polynomial evaluation; the closed-polydisk norm is bounded by the Schur–Agler norm. |
 | `Foundations.Constants` | Exact identities and strict rational comparisons for α, γ, the upper cutoff, and the scalar estimates. These are arithmetic ingredients, not operator-norm bounds. |
 | `Homogeneous.TorusDiscriminant` | Discriminant inequality on the product-one complex torus. |
-| `Homogeneous.SymmetricProbe` | Quadratic scalar estimate in the symmetric family and the attained torus bound 5 for the Kaijser–Varopoulos polynomial. The full symmetric-family operator norm and optimal-parameter calculation remain to be connected. |
+| `Homogeneous.SymmetricProbe` | Quadratic scalar estimate in the symmetric family and the attained torus bound 5 for the Kaijser–Varopoulos polynomial. The full symmetric-family operator norm remains pending. |
+| `Homogeneous.EquilateralScalar` | Exact attained scalar torus bound for the equilateral quadratic, with a general scalar quadratic upper envelope for the real symmetric family. This does not establish the Schur–Agler lower witness. |
 | `Homogeneous.EquilateralGram` | Equilateral Gram entries and the exact symmetric coefficient pairing. This does not yet construct the contraction tuple in Lean. |
 | `UniformQuotient.RankOrders` | Pairwise digit-order sums and the bound of n on the length of a sequence increasing in both ranks. The nilpotent shifts and uniform quotient remain pending. |
 | `Certificates.DyadicIntervals` | Exact rational membership, addition and subtraction at a common denominator, and coverage by a tree of one-dimensional splits. Multi-dimensional derivative and probe checkers are pending. |

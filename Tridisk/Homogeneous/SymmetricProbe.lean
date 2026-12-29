@@ -81,9 +81,10 @@ theorem symmetricQuadratic_rotation (a b r x y z : ℂ) :
   unfold symmetricQuadratic
   ring
 
-theorem symmetricQuadratic_kv_norm_le {x y z : ℂ}
+/-- A common unit phase makes the product of the coordinates one. -/
+theorem exists_normalizing_rotation {x y z : ℂ}
     (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hz : ‖z‖ = 1) :
-    ‖symmetricQuadratic 1 (-1) x y z‖ ≤ 5 := by
+    ∃ r : ℂ, ‖r‖ = 1 ∧ (r * x) * (r * y) * (r * z) = 1 := by
   obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (x * y * z)⁻¹ (by decide : 0 < (3 : ℕ))
   have hnr : ‖r‖ = 1 := by
     have h := congrArg norm hr
@@ -99,6 +100,12 @@ theorem symmetricQuadratic_kv_norm_le {x y z : ℂ}
     calc
       _ = r ^ 3 * (x * y * z) := by ring
       _ = 1 := by rw [hr, inv_mul_cancel₀ h0]
+  exact ⟨r, hnr, hprod⟩
+
+theorem symmetricQuadratic_kv_norm_le {x y z : ℂ}
+    (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) (hz : ‖z‖ = 1) :
+    ‖symmetricQuadratic 1 (-1) x y z‖ ≤ 5 := by
+  obtain ⟨r, hnr, hprod⟩ := exists_normalizing_rotation hx hy hz
   have h :=
     symmetricValue_one_normSq_le (by simp [norm_mul, hnr, hx] : ‖r * x‖ = 1)
       (by simp [norm_mul, hnr, hy] : ‖r * y‖ = 1)
