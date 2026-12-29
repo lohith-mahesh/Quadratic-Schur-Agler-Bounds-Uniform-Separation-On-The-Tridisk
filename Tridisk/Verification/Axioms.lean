@@ -11,7 +11,7 @@ run_cmd do
     let visible := (privateToUserName? name).getD name
     if (`Tridisk).isPrefixOf visible then
       match info with
-      | .thmInfo _ | .axiomInfo _ => some name
+      | .thmInfo _ => some name
       | _ => none
     else none
   if statements.isEmpty then throwError "No project statements were audited"

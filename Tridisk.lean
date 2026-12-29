@@ -1,8 +1,12 @@
 import Tridisk.Foundations.Norms
 import Tridisk.Foundations.ScalarTests
+import Tridisk.Foundations.TorusMaximum
+import Tridisk.Foundations.StrictContractions
 import Tridisk.Foundations.Constants
-import Tridisk.Homogeneous.EquilateralGram
-import Tridisk.Homogeneous.EquilateralScalar
+import Tridisk.Foundations.QuadraticRealization
+import Tridisk.Foundations.QuadraticPolarization
+import Tridisk.Homogeneous.QuadraticLowerBound
+import Tridisk.FiniteMoments.TruncatedShifts
 import Tridisk.Certificates.DyadicIntervals
 import Tridisk.Certificates.PinnedDualChecks
 import Tridisk.UniformQuotient.RankOrders

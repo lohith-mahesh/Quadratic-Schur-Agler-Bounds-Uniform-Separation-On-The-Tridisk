@@ -72,11 +72,18 @@ These declarations are smaller than the corresponding numbered results. None of 
 | --- | --- |
 | `Foundations.Norms` | Polynomial evaluations, torus and closed-polydisk norms, extended Schur–Agler norm on Hilbert-space tuples of contractions, and basic order bounds. |
 | `Foundations.ScalarTests` | One-dimensional scalar tuples agree with scalar polynomial evaluation; the closed-polydisk norm is bounded by the Schur–Agler norm. |
+| `Foundations.TorusMaximum` | Scalar polynomial evaluation attains its supremum on the torus, and the closed-polydisk and torus norms agree in every finite dimension. |
+| `Foundations.StrictContractions` | The polynomial operator supremum over strict tuples agrees with the supremum allowing norm-one contractions. This is a radial continuity argument for polynomials, not a Taylor-series theorem for arbitrary holomorphic functions. |
+| `Foundations.EvaluationHom` and `Foundations.QuadraticPolynomial` | Multiplicativity of the operator evaluation, agreement with the ordered evaluator, and the operator and scalar quadratic evaluation formulas. |
+| `Foundations.VaropoulosFinite` and `Foundations.QuadraticRealization` | For any finite middle grade, construct the commuting jointly nilpotent contractions and realize each finite subunit bilinear pairing as an exact operator norm. This is the realization direction of §2.2, not the real SDP or rank reduction. |
+| `Foundations.QuadraticPolarization` | Bilinear symmetrization and preservation of the averaged squared column norms. |
+| `FiniteMoments.TruncatedShifts` | Finite degree-ball indexing, exact truncated translation of monomial basis vectors, commuting coefficient shifts, and vanishing of all products beyond the cutoff. The norm identity of §2.1 is pending. |
 | `Foundations.Constants` | Exact identities and strict rational comparisons for α, γ, the upper cutoff, and the scalar estimates. These are arithmetic ingredients, not operator-norm bounds. |
 | `Homogeneous.TorusDiscriminant` | Discriminant inequality on the product-one complex torus. |
 | `Homogeneous.SymmetricProbe` | Quadratic scalar estimate in the symmetric family and the attained torus bound 5 for the Kaijser–Varopoulos polynomial. The full symmetric-family operator norm remains pending. |
-| `Homogeneous.EquilateralScalar` | Exact attained scalar torus bound for the equilateral quadratic, with a general scalar quadratic upper envelope for the real symmetric family. This does not establish the Schur–Agler lower witness. |
+| `Homogeneous.EquilateralScalar` | Exact attained scalar torus bound for the equilateral quadratic, with a general scalar quadratic upper envelope for the real symmetric family. The matching operator lower witness is established separately below. |
 | `Homogeneous.EquilateralGram` | Equilateral Gram entries and the exact symmetric coefficient pairing. This does not yet construct the contraction tuple in Lean. |
+| `Homogeneous.EquilateralWitness` and `Homogeneous.QuadraticLowerBound` | Actual four-dimensional commuting contraction tuple, exact norm of its equilateral evaluation, and `gamma_le_quadraticConstant`. This completes the lower inequality of §4.1 only. |
 | `UniformQuotient.RankOrders` | Pairwise digit-order sums and the bound of n on the length of a sequence increasing in both ranks. The nilpotent shifts and uniform quotient remain pending. |
 | `Certificates.DyadicIntervals` | Exact rational membership, addition and subtraction at a common denominator, and coverage by a tree of one-dimensional splits. Multi-dimensional derivative and probe checkers are pending. |
 | `Certificates.PinnedDualChecks` | Exact integer pivot acceptance for both pinned dual examples. The implication from computed pivots to positive definiteness and then to the norm is pending. |
