@@ -7,6 +7,7 @@ import Tridisk.Foundations.QuadraticRealization
 import Tridisk.Foundations.RealGramMaximum
 import Tridisk.Foundations.RealGramDuality
 import Tridisk.Foundations.DiskInequality
+import Tridisk.Foundations.BidiskInequality
 import Tridisk.Foundations.ExtremeGramRank
 import Tridisk.Foundations.RankOneGram
 import Tridisk.Homogeneous.QuadraticLowerBound

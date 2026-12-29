@@ -72,17 +72,15 @@ private theorem monomial_operator_bound (T : ContractionTuple d E) {r : ℝ} (hr
   rw [← List.ofFn_eq_map, ← List.ofFn_eq_map, List.prod_ofFn, Finset.prod_pow_eq_pow_sum] at h
   exact h
 
-theorem homogeneous_evaluation_cauchy_bound {p : Polynomial d} {k : ℕ}
+theorem homogeneous_monomial_norm_sum_cauchy_bound {p : Polynomial d} {k : ℕ}
     (hp : p.IsHomogeneous k) (T : ContractionTuple d E)
     {r s C : ℝ} (hr : 0 ≤ r) (hs : 0 < s) (hC : 0 ≤ C)
     (hT : ∀ i, ‖T.operator i‖ ≤ r)
     (hcoeff : ∀ m, ‖p.coeff m‖ ≤ C / s ^ k) :
-    ‖evaluate p T‖ ≤ (k + 1 : ℝ) ^ d * (C * (r / s) ^ k) := by
+    (∑ m ∈ p.support, ‖p.coeff m • (List.ofFn fun i => T.operator i ^ m i).prod‖) ≤
+      (k + 1 : ℝ) ^ d * (C * (r / s) ^ k) := by
   classical
-  rw [evaluate, MvPolynomial.sum_def]
   calc
-    _ ≤ ∑ m ∈ p.support, ‖p.coeff m • (List.ofFn fun i => T.operator i ^ m i).prod‖ :=
-      norm_sum_le _ _
     _ ≤ ∑ _m ∈ p.support, C * (r / s) ^ k := by
       refine Finset.sum_le_sum fun m hm => ?_
       refine (norm_smul_le (p.coeff m) (List.ofFn fun i => T.operator i ^ m i).prod).trans ?_
@@ -95,6 +93,17 @@ theorem homogeneous_evaluation_cauchy_bound {p : Polynomial d} {k : ℕ}
     _ = (p.support.card : ℝ) * (C * (r / s) ^ k) := by rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast homogeneous_support_card hp)
       (mul_nonneg hC (pow_nonneg (div_nonneg hr hs.le) _))
+
+theorem homogeneous_evaluation_cauchy_bound {p : Polynomial d} {k : ℕ}
+    (hp : p.IsHomogeneous k) (T : ContractionTuple d E)
+    {r s C : ℝ} (hr : 0 ≤ r) (hs : 0 < s) (hC : 0 ≤ C)
+    (hT : ∀ i, ‖T.operator i‖ ≤ r)
+    (hcoeff : ∀ m, ‖p.coeff m‖ ≤ C / s ^ k) :
+    ‖evaluate p T‖ ≤ (k + 1 : ℝ) ^ d * (C * (r / s) ^ k) := by
+  classical
+  rw [evaluate, MvPolynomial.sum_def]
+  exact (norm_sum_le _ _).trans
+    (homogeneous_monomial_norm_sum_cauchy_bound hp T hr hs hC hT hcoeff)
 
 theorem strict_tuple_radius (T : ContractionTuple d E)
     (hT : ∀ i, ‖T.operator i‖ < 1) : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ ∀ i, ‖T.operator i‖ ≤ r := by
@@ -122,20 +131,31 @@ private theorem summable_cauchy_majorant (d : ℕ) {q C : ℝ} (hq : 0 < q) (hq'
   field_simp
   ring
 
-/-- Cauchy bounds give absolute operator convergence on every strict tuple. -/
-theorem strict_evaluation_norm_summable (p : ℕ → Polynomial d)
+/-- The sum of the norms of the individual monomial terms is finite,
+not only the sum of the norms of the combined homogeneous blocks. -/
+theorem strict_monomial_norm_sum_summable (p : ℕ → Polynomial d)
     (hp : ∀ k, (p k).IsHomogeneous k) (hC : HasRadialCoefficientBounds p)
     (T : ContractionTuple d E) (hT : ∀ i, ‖T.operator i‖ < 1) :
-    Summable fun k => ‖evaluate (p k) T‖ := by
+    Summable (fun k => ∑ m ∈ (p k).support,
+      ‖(p k).coeff m • (List.ofFn fun i => T.operator i ^ m i).prod‖) := by
   obtain ⟨r, hr, hr', hTr⟩ := strict_tuple_radius T hT
   let s := (r + 1) / 2
   have hs : 0 < s := by dsimp [s]; linarith
   have hs' : s < 1 := by dsimp [s]; linarith
   have hrs : r < s := by dsimp [s]; linarith
   obtain ⟨C, hC₀, hcoeff⟩ := hC s hs hs'
-  exact Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
-    (fun k => homogeneous_evaluation_cauchy_bound (hp k) T hr.le hs hC₀ hTr (hcoeff k))
+  exact Summable.of_nonneg_of_le (fun _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
+    (fun k => homogeneous_monomial_norm_sum_cauchy_bound (hp k) T hr.le hs hC₀ hTr (hcoeff k))
     (summable_cauchy_majorant d (div_pos hr hs) ((div_lt_one hs).mpr hrs))
+
+theorem strict_evaluation_norm_summable (p : ℕ → Polynomial d)
+    (hp : ∀ k, (p k).IsHomogeneous k) (hC : HasRadialCoefficientBounds p)
+    (T : ContractionTuple d E) (hT : ∀ i, ‖T.operator i‖ < 1) :
+    Summable fun k => ‖evaluate (p k) T‖ :=
+  Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun k => by
+    unfold evaluate
+    rw [MvPolynomial.sum_def]
+    exact norm_sum_le _ _) (strict_monomial_norm_sum_summable p hp hC T hT)
 
 theorem strict_evaluation_hasSum [CompleteSpace E] (p : ℕ → Polynomial d)
     (hp : ∀ k, (p k).IsHomogeneous k) (hC : HasRadialCoefficientBounds p)
