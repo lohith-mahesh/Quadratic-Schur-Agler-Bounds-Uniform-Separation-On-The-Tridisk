@@ -1,0 +1,23 @@
+# Tridisk Schur–Agler Formalization
+
+Lean 4 formalization of the results in *Quadratic Schur–Agler bounds and uniform separation on the tridisk*. This repository contains the formal development and its documentation.
+
+## Build
+
+With Elan installed, use the pinned versions in `lean-toolchain` and `lake-manifest.json`:
+
+```sh
+lake exe cache get
+lake build
+lake env lean Tridisk/Verification/Axioms.lean
+```
+
+The cache is optional; without it, Lake builds the dependencies from source. The development uses kernel-checked proofs. Computational checks prove the specified acceptance predicates; a numerical check does not substitute for the proof that its predicate implies the corresponding analytic conclusion.
+
+## Scope
+
+See the [Theorem Index](Documentation/Theorem%20Index.md) for each manuscript statement, its dependencies, and its current status. The unrestricted sharp constant for all degree-at-most-two polynomials on the tridisk remains open. The homogeneous problem, the real graded family, and the free fourth-coordinate relaxation are separate statements.
+
+## Credits
+
+The theorem index tracks the cited ingredients used by the manuscript. The three-digit rank construction used in the nilpotent witness argument is due to S. K. Ray, [arXiv:2612.33651v1](https://arxiv.org/abs/2612.33651v1). The equilateral witness and its symmetric-family value are due to A. Grinshpan, D. S. Kaliuzhnyi-Verbovetskyi, and H. J. Woerdeman, [Remark 6.2](https://doi.org/10.1007/s11785-012-0262-6).
