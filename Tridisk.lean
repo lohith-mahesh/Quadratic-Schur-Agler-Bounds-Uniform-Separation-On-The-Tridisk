@@ -137,3 +137,16 @@ import Tridisk.UniformQuotient.RayConstant
 import Tridisk.UniformQuotient.ScalarMatrixBounds
 import Tridisk.UniformQuotient.SeparatedPeaks
 import Tridisk.UniformQuotient.SequenceRecovery
+
+import Tridisk.Certificates.ContactMinor
+import Tridisk.Certificates.ContactMinorData
+import Tridisk.Certificates.ContactMinorEntries
+import Tridisk.Certificates.ContactMinorEstimate
+import Tridisk.FiniteMoments.GridContraction
+import Tridisk.FiniteMoments.GridConvergence
+import Tridisk.FiniteMoments.GridCyclicPowers
+import Tridisk.FiniteMoments.GridDiagonal
+import Tridisk.FiniteMoments.GridExtension
+import Tridisk.FiniteMoments.GridOrbit
+import Tridisk.FiniteMoments.GridSlack
+import Tridisk.FiniteMoments.SpectralGrid
