@@ -216,3 +216,5 @@ import Tridisk.FreeCoordinate.CanonicalFourMaxima
 import Tridisk.FreeCoordinate.EqualHeightCoordinates
 import Tridisk.FreeCoordinate.PeakRectangleTransport
 import Tridisk.FreeCoordinate.SchurFirstVariation
+
+
