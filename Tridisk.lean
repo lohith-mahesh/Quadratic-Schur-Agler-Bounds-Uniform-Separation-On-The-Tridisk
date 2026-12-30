@@ -202,3 +202,6 @@ import Tridisk.FreeCoordinate.FlatRatio
 import Tridisk.FreeCoordinate.HeightDifferenceDerivative
 import Tridisk.FreeCoordinate.PeakCenterGradient
 import Tridisk.FreeCoordinate.QuadraticTorusContactFace
+
+import Tridisk.ContactGeometry.DominantConstant
+import Tridisk.ContactGeometry.SmallLinearTerm
