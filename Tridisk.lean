@@ -172,3 +172,5 @@ import Tridisk.FiniteMoments.GridSDPTransfer
 import Tridisk.FiniteMoments.GridScalarSampling
 
 import Tridisk.ContactGeometry.CertifiedNormingCircle
+
+import Tridisk.ContactGeometry.FlatHessianMatrix
