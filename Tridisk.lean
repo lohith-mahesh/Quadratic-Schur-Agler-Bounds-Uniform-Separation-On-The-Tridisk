@@ -183,3 +183,6 @@ import Tridisk.ContactGeometry.SmallLinearBridge
 import Tridisk.UniformQuotient.Separation
 
 import Tridisk.FreeCoordinate.SeparatingWitness
+
+import Tridisk.ContactGeometry.OrdinaryRawNeighborhood
+import Tridisk.ContactGeometry.TorusNullBlock

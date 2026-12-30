@@ -248,4 +248,16 @@ theorem supportingFunctional_moment_scaled (i j : Fin 3) :
     field_simp [gamma_pos.ne']
     ring
 
+theorem orbitPoint_equilateral_norm (i : Fin 3) (e : Bool) :
+    ‖MvPolynomial.eval (orbitPoint i e).val equilateralPolynomial‖ = equilateralSize := by
+  rw [eval_orbitPoint]
+  exact orbitQuadratic_norm e
+
+theorem supportingFunctional_eq_orbit_pairs (p : Polynomial 3) :
+    supportingFunctional p =
+      (∑ i : Fin 3, ∑ e : Bool,
+        conj (MvPolynomial.eval (orbitPoint i e).val equilateralPolynomial) *
+          MvPolynomial.eval (orbitPoint i e).val p) / (6 * (equilateralSize : ℂ)) := by
+  simp [supportingFunctional, eval_orbitPoint]
+
 end Tridisk
