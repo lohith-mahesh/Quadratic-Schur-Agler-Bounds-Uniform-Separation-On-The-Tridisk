@@ -1,5 +1,7 @@
 # Tridisk Schur–Agler Formalization
 
+**All numbered results (2.1–10.2) are kernel-checked in Lean `v4.19.0`, with zero `sorry`s and only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. The unrestricted equality $C_2(3)=\gamma$ remains open.**
+
 Lean 4 formalization of the results in *Quadratic Schur–Agler bounds and uniform separation on the tridisk*. This repository contains the formal development and its documentation.
 
 ## Build
@@ -16,7 +18,7 @@ The cache is optional; without it, Lake builds the dependencies from source. The
 
 ## Scope
 
-See the [Theorem Index](Documentation/Theorem%20Index.md) for each manuscript statement, its dependencies, and its current status. The unrestricted sharp constant for all degree-at-most-two polynomials on the tridisk remains open. The homogeneous problem, the real graded family, and the free fourth-coordinate relaxation are separate statements.
+See the [Theorem Index](Documentation/Theorem%20Index.md) for each manuscript statement, its dependencies, and its current status. The homogeneous problem, the real graded family, and the free fourth-coordinate relaxation are separate statements.
 
 ## Credits
 
