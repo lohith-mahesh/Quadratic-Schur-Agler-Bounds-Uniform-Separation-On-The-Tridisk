@@ -222,3 +222,7 @@ import Tridisk.FreeCoordinate.FourContactBaseCertificate
 import Tridisk.FreeCoordinate.FourContactPinned
 
 import Tridisk.FreeCoordinate.ContactObstructions
+
+import Tridisk.FreeCoordinate.BaseContactJetRank
+import Tridisk.FreeCoordinate.ContactJetVariation
+import Tridisk.FreeCoordinate.SchurSolveBounds

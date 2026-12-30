@@ -29,6 +29,12 @@ private theorem canonicalMaximum_encloses {u : Fin 3 → ℝ}
   rw [peakEndpoints_contains_iff]
   simpa [fourContactRectangle,rectangle,RationalBox.contains,peakLower,peakUpper] using h i
 
+theorem canonicalPinnedMaximum_tiny {u : Fin 3 → ℝ}
+    (hbox : (fourContactRectangle 2 2 0).contains u)
+    (hmax : IsPinnedMaximum (chart 2 (u 0)) (chart 2 (u 1)) (chart 0 (u 2))) :
+    ∀ i, |u i - peakRationalCenter i| < 1 / (10^55 : ℝ) :=
+  canonicalMaximum_tiny u (canonicalMaximum_encloses hbox) (pinnedMaximum_height_bound hmax)
+
 private theorem pinnedMaximum_symmetry_base {x y z a b c : ℂ}
     (h : IsPinnedMaximum x y z)
     (hO : (x,y,z) = (a,b,c) ∨ (x,y,z) = (b,a,-c) ∨
