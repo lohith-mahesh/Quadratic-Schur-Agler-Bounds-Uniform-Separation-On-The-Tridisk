@@ -189,7 +189,14 @@ open Tridisk.Certificates.TriangleDerivativeChecks
   check .epsilonSlope, check .mixedCurvature]
 ```
 
-The expected counts are `[some 429, some 758, some 251, some 1888, some 81]`. The theorem `Tridisk.Certificates.TriangleDerivativeChecks.MixedCurvature.count` proves the last equality in the kernel. The other four equalities are executable regression checks. None of the five evaluations is used as evidence for the independently proved derivative bounds.
+The expected counts are `[some 429, some 758, some 251, some 1888, some 81]`. The original monotonicity, inner-curvature, and mixed-curvature equalities are kernel-checked by `MonotonicityReplay.count`, `InnerCurvatureReplay.count`, and `MixedCurvature.count` in `Tridisk.Certificates.TriangleDerivativeChecks`. The broad-curvature and epsilon-slope equalities are executable regression checks. None of the five executable evaluations is used as evidence for the independently proved derivative bounds.
+
+To replay the additional exact count proofs:
+
+```sh
+lake build +Tridisk.Certificates.TriangleTraversal.Literal.Monotonicity:olean
+lake build +Tridisk.Certificates.TriangleTraversal.Literal.InnerCurvature:olean
+```
 
 ## Completion criteria
 

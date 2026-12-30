@@ -488,4 +488,203 @@ theorem check_implies_jetBounds (t : Test) {n : ℕ} (h : check t = some n) :
     ∀ x, (initialBox t).Encloses scale x → JetBounds t (realJet t x) :=
   check_sound t h _ (fun _ ha _ hx => accept_sound t ha hx)
 
+
+section StrictReplay
+
+private def forceNat {α : Type} (n : Nat) (k : Nat → α) : α :=
+  match n with
+  | 0 => k 0
+  | n+1 => k (n+1)
+
+private theorem forceNat_eq {α : Type} (n : Nat) (k : Nat → α) :
+    forceNat n k = k n := by cases n <;> rfl
+
+private def forceInt {α : Type} (n : Int) (k : Int → α) : α :=
+  match n with
+  | .ofNat n => forceNat n (fun m => k (.ofNat m))
+  | .negSucc n => forceNat n (fun m => k (.negSucc m))
+
+private theorem forceInt_eq {α : Type} (n : Int) (k : Int → α) :
+    forceInt n k = k n := by cases n <;> simp [forceInt, forceNat_eq]
+
+private def forceInterval {α : Type} (i : Interval) (k : Interval → α) : α :=
+  forceInt i.lower fun l => forceInt i.upper fun u => k ⟨l, u⟩
+
+private theorem forceInterval_eq {α : Type} (i : Interval) (k : Interval → α) :
+    forceInterval i k = k i := by cases i <;> simp [forceInterval, forceInt_eq]
+
+private def shareJet {α : Type} (t : Test) (j : IntervalJet) (k : IntervalJet → α) : α :=
+  forceInterval j.value fun v =>
+  match t with
+  | .monotonicity =>
+    forceInterval j.dx fun x => forceInterval j.dy fun y =>
+    k { j with value := v, dx := x, dy := y }
+  | .broadCurvature | .innerCurvature =>
+    forceInterval j.dx fun x => forceInterval j.dxx fun xx =>
+    k { j with value := v, dx := x, dxx := xx }
+  | .epsilonSlope =>
+    forceInterval j.dy fun y => k { j with value := v, dy := y }
+  | .mixedCurvature =>
+    forceInterval j.dx fun x => forceInterval j.dy fun y => forceInterval j.dxy fun xy =>
+    k { j with value := v, dx := x, dy := y, dxy := xy }
+
+private theorem shareJet_eq {α : Type} (t : Test) (j : IntervalJet) (k : IntervalJet → α) :
+    shareJet t j k = k j := by
+  cases t <;> cases j <;> simp only [shareJet, forceInterval_eq]
+
+private def forceQuot {α : Type} (t : Test) (a b : IntervalJet)
+    (k : IntervalJet → Option α) : Option α :=
+  if 0 < b.value.lower then
+    shareJet t (IntervalJet.recip scale b) fun b' => shareJet t (m a b') k
+  else none
+
+private theorem forceQuot_eq {α : Type} (t : Test) (a b : IntervalJet)
+    (k : IntervalJet → Option α) : forceQuot t a b k = (quot a b).bind k := by
+  unfold forceQuot quot
+  split <;> simp [shareJet_eq, *]
+
+private def fastF {α : Type} (t : Test) (h a d : IntervalJet)
+    (done : IntervalJet → Option α) : Option α :=
+  shareJet t (m h h) fun hh =>
+  shareJet t (sub (c 1) hh) fun R =>
+  shareJet t (m a h) fun ah =>
+  shareJet t (add d ah) fun j =>
+  forceQuot t j R fun v =>
+  shareJet t (m (IntervalJet.constant twoK) h) fun twoKh =>
+  shareJet t (m twoKh a) fun twoKha =>
+  shareJet t (m (IntervalJet.constant twoK) a) fun twoKa =>
+  shareJet t (m twoKa a) fun twoKaa =>
+  shareJet t (add hh twoKha) fun tmpD =>
+  shareJet t (add tmpD twoKaa) fun D =>
+  shareJet t (m (IntervalJet.constant k) a) fun ka =>
+  shareJet t (add h ka) fun hka =>
+  shareJet t (m (IntervalJet.constant k) v) fun kv =>
+  shareJet t (m (c 2) a) fun twoA =>
+  shareJet t (add h twoA) fun hTwoA =>
+  shareJet t (m kv hTwoA) fun kvhTwoA =>
+  shareJet t (sub hka kvhTwoA) fun B =>
+  shareJet t (m h d) fun hd =>
+  shareJet t (add a hd) fun ahd =>
+  shareJet t (m (IntervalJet.constant (Interval.mul scale (rat 2) ℓ)) ahd) fun tmpN =>
+  shareJet t (m tmpN B) fun N =>
+  forceQuot t N D fun res =>
+  shareJet t (m j j) fun jj =>
+  forceQuot t jj R fun w =>
+  shareJet t (m a a) fun aa =>
+  shareJet t (sub d aa) fun daa =>
+  shareJet t (sub daa w) fun daaw =>
+  shareJet t (m (IntervalJet.constant twoK) daaw) fun tmp =>
+  shareJet t (sub res tmp) done
+
+private theorem fastF_eq {α : Type} (t : Test) (h a d : IntervalJet)
+    (done : IntervalJet → Option α) :
+    fastF t h a d done = (F h a d).bind done := by
+  simp only [fastF, shareJet_eq, forceQuot_eq, F, Option.bind_assoc, pure,
+    Option.pure_def, Option.bind_eq_bind, Option.some_bind]
+
+private def fastG {α : Type} (t : Test) (x e : IntervalJet)
+    (done : IntervalJet → Option α) : Option α :=
+  shareJet t (sub (c 1) e) fun oneE =>
+  forceQuot t oneE (c 3) fun M =>
+  forceQuot t e (c 32) fun δ =>
+  shareJet t (add (IntervalJet.constant (rat 1 3)) δ) fun thirdδ =>
+  shareJet t (m (IntervalJet.constant β) x) fun βx =>
+  shareJet t (sub thirdδ βx) fun tmpD =>
+  shareJet t (m (c 128) x) fun bigX =>
+  shareJet t (m bigX x) fun bigXX =>
+  shareJet t (sub tmpD bigXX) fun d =>
+  shareJet t (m (c 2) x) fun twoX =>
+  shareJet t (sub M twoX) fun h =>
+  shareJet t (add M x) fun a =>
+  fastF t h a d done
+
+private theorem fastG_eq {α : Type} (t : Test) (x e : IntervalJet)
+    (done : IntervalJet → Option α) :
+    fastG t x e done = (G x e).bind done := by
+  simp only [fastG, G, shareJet_eq, forceQuot_eq, fastF_eq, Option.bind_eq_bind, Option.bind_assoc]
+
+private def fastTestedJet (t : Test) (B : Box 3) : Option IntervalJet :=
+  shareJet t (IntervalJet.variableX scale (B 0)) fun x =>
+    match t with
+    | .monotonicity =>
+      shareJet t (IntervalJet.constant (B 1)) fun a =>
+      shareJet t (IntervalJet.variableY scale (B 2)) fun d =>
+      fastF t x a d some
+    | _ =>
+      shareJet t (IntervalJet.variableY scale (B 1)) fun e =>
+      fastG t x e some
+
+private theorem fastTestedJet_eq (t : Test) (B : Box 3) :
+    fastTestedJet t B = testedJet t B := by
+  cases t
+  case monotonicity =>
+    change (shareJet .monotonicity (IntervalJet.variableX scale (B 0)) fun x =>
+      shareJet .monotonicity (IntervalJet.constant (B 1)) fun a =>
+      shareJet .monotonicity (IntervalJet.variableY scale (B 2)) fun d => fastF .monotonicity x a d some) = _
+    rw [shareJet_eq, shareJet_eq, shareJet_eq, fastF_eq, Option.bind_some]
+    rfl
+  case broadCurvature =>
+    change (shareJet .broadCurvature (IntervalJet.variableX scale (B 0)) fun x =>
+      shareJet .broadCurvature (IntervalJet.variableY scale (B 1)) fun e => fastG .broadCurvature x e some) = _
+    rw [shareJet_eq, shareJet_eq, fastG_eq, Option.bind_some]
+    rfl
+  case innerCurvature =>
+    change (shareJet .innerCurvature (IntervalJet.variableX scale (B 0)) fun x =>
+      shareJet .innerCurvature (IntervalJet.variableY scale (B 1)) fun e => fastG .innerCurvature x e some) = _
+    rw [shareJet_eq, shareJet_eq, fastG_eq, Option.bind_some]
+    rfl
+  case epsilonSlope =>
+    change (shareJet .epsilonSlope (IntervalJet.variableX scale (B 0)) fun x =>
+      shareJet .epsilonSlope (IntervalJet.variableY scale (B 1)) fun e => fastG .epsilonSlope x e some) = _
+    rw [shareJet_eq, shareJet_eq, fastG_eq, Option.bind_some]
+    rfl
+  case mixedCurvature =>
+    change (shareJet .mixedCurvature (IntervalJet.variableX scale (B 0)) fun x =>
+      shareJet .mixedCurvature (IntervalJet.variableY scale (B 1)) fun e => fastG .mixedCurvature x e some) = _
+    rw [shareJet_eq, shareJet_eq, fastG_eq, Option.bind_some]
+    rfl
+
+private def fastAccept (t : Test) (B : Box 3) : Bool :=
+  (fastTestedJet t B).any (passes t)
+
+theorem fastAccept_eq (t : Test) (B : Box 3) :
+    fastAccept t B = accept t B :=
+  congrArg (Option.any (passes t)) (fastTestedJet_eq t B)
+
+end StrictReplay
+
+private def forceBox {α : Type} (B : Box 3) (k : Box 3 → α) : α :=
+  forceInterval (B 0) fun x => forceInterval (B 1) fun y =>
+  forceInterval (B 2) fun z => k ![x,y,z]
+
+private theorem forceBox_eq {α : Type} (B : Box 3) (k : Box 3 → α) :
+    forceBox B k = k B := by
+  simp only [forceBox, forceInterval_eq]
+  congr 1
+  funext i
+  fin_cases i <;> rfl
+
+
+private def fastLeaves (t : Test) : ℕ → Box 3 → Option ℕ
+  | 0, B => forceBox B fun B => if fastAccept t B then some 1 else none
+  | n + 1, B => forceBox B fun B => if fastAccept t B then some 1 else do
+    let i := splitAxis B
+    let b := B i
+    let midpoint := (b.lower + b.upper) / 2
+    let l ← fastLeaves t n (Function.update B i ⟨b.lower, midpoint⟩)
+    let r ← fastLeaves t n (Function.update B i ⟨midpoint, b.upper⟩)
+    return l + r
+
+theorem fastLeaves_eq (t : Test) (n : ℕ) (B : Box 3) :
+    fastLeaves t n B = acceptedLeaves t n B := by
+  induction n generalizing B with
+  | zero => simp only [fastLeaves, acceptedLeaves, forceBox_eq, fastAccept_eq]
+  | succ n ih => simp only [fastLeaves, acceptedLeaves, forceBox_eq, fastAccept_eq, ih]
+
+/-- A strict evaluator for the original traversal. Integer endpoints are forced before reuse. -/
+def strictCheck (t : Test) : Option ℕ := fastLeaves t 32 (initialBox t)
+
+theorem strictCheck_eq (t : Test) : strictCheck t = check t :=
+  fastLeaves_eq t 32 (initialBox t)
+
 end Tridisk.Certificates.TriangleDerivativeChecks
