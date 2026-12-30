@@ -210,3 +210,9 @@ import Tridisk.FreeCoordinate.CanonicalPeakGeometry
 import Tridisk.FreeCoordinate.CanonicalPeakUniqueness
 import Tridisk.FreeCoordinate.ContactJetCharacterAction
 import Tridisk.FreeCoordinate.ContactJetSymmetryRank
+
+import Tridisk.ContactGeometry.SupportingNormalBounds
+import Tridisk.FreeCoordinate.CanonicalFourMaxima
+import Tridisk.FreeCoordinate.EqualHeightCoordinates
+import Tridisk.FreeCoordinate.PeakRectangleTransport
+import Tridisk.FreeCoordinate.SchurFirstVariation
