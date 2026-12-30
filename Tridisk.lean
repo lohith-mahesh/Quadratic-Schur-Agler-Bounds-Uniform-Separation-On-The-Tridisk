@@ -150,3 +150,9 @@ import Tridisk.FiniteMoments.GridExtension
 import Tridisk.FiniteMoments.GridOrbit
 import Tridisk.FiniteMoments.GridSlack
 import Tridisk.FiniteMoments.SpectralGrid
+
+import Tridisk.FiniteMoments.GridLowerExample
+import Tridisk.UniformQuotient.LowDimensionalClosure
+import Tridisk.UniformQuotient.MarkedPaths
+import Tridisk.UniformQuotient.NilpotentWitnesses
+import Tridisk.UniformQuotient.PolynomialCompatibility
