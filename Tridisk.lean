@@ -220,3 +220,5 @@ import Tridisk.FreeCoordinate.SchurFirstVariation
 import Tridisk.FreeCoordinate.ChartFreeLift
 import Tridisk.FreeCoordinate.FourContactBaseCertificate
 import Tridisk.FreeCoordinate.FourContactPinned
+
+import Tridisk.FreeCoordinate.ContactObstructions
