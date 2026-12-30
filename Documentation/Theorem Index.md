@@ -55,7 +55,7 @@ This index tracks the numbered results and proof obligations of *Quadratic Schur
 | Manuscript check | Proposed module under Tridisk.Certificates | Obligation |
 | --- | --- | --- |
 | A.1, interval arithmetic | DyadicIntervals and IntervalJets | Every operation encloses the real value, with stated domains for reciprocals and square roots. Prove sound complex interval evaluation, product/reciprocal derivative rules and that each checked subdivision covers its parent. |
-| A.2, triangle derivatives — kernel-checked | TriangleDerivativeCover and EpsilonSlopeAnalytic | Four exact interval covers prove the monotonicity, broad-curvature, inner-curvature, and mixed-curvature bounds. A positive quartic numerator gives an independent analytic proof of the epsilon-slope bound on its full input box. |
+| A.2, triangle derivatives and exact traversal counts — kernel-checked | TriangleDerivativeCover, EpsilonSlopeAnalytic, TriangleTraversal.Replay | Four exact interval covers prove the monotonicity, broad-curvature, inner-curvature, and mixed-curvature bounds. A positive quartic numerator proves the epsilon-slope bound. The original five leaf counts are kernel-checked independently of these proofs. |
 | A.3, balanced plane — kernel-checked | BalancedPlaneCover | The exact cover of [0,9/32]×[1/16,9/16] has 2,673 accepted leaves. Single and paired torus probes certify exclusion uniformly in the remaining coefficient of modulus at most one. |
 | A.4, contact minor — kernel-checked | ContactMinor | Build the ordered real 48-by-17 contact matrix and enclose all 196 entries of the indicated minor. A fixed rational approximate inverse has maximum row-sum norm at most 1.344 and residual norm at most .051, giving invertibility and inverse norm at most 1.42. The rest of the local contact-kernel argument is separate. |
 | §9.2, Cayley mesh | FreeCoordinateMesh | Check the exact squared integer maximum 1001417997133949585 over the 448³ rounded points, and the reported first maximizing index if tracked. Prove rounding and angular errors independently; enumeration alone does not bound the torus. |
@@ -189,13 +189,12 @@ open Tridisk.Certificates.TriangleDerivativeChecks
   check .epsilonSlope, check .mixedCurvature]
 ```
 
-The expected counts are `[some 429, some 758, some 251, some 1888, some 81]`. The original monotonicity, inner-curvature, and mixed-curvature equalities are kernel-checked by `MonotonicityReplay.count`, `InnerCurvatureReplay.count`, and `MixedCurvature.count` in `Tridisk.Certificates.TriangleDerivativeChecks`. The broad-curvature and epsilon-slope equalities are executable regression checks. None of the five executable evaluations is used as evidence for the independently proved derivative bounds.
+The expected counts are `[some 429, some 758, some 251, some 1888, some 81]`. The theorem `Tridisk.Certificates.TriangleDerivativeChecks.originalCounts` verifies all five equalities in the kernel. The executable regression above is an independent way to reproduce the outputs; the derivative bounds do not depend on it.
 
-To replay the additional exact count proofs:
+To build the exact replay target:
 
 ```sh
-lake build +Tridisk.Certificates.TriangleTraversal.Literal.Monotonicity:olean
-lake build +Tridisk.Certificates.TriangleTraversal.Literal.InnerCurvature:olean
+lake build +Tridisk.Certificates.TriangleTraversal.Replay:olean
 ```
 
 ## Completion criteria
