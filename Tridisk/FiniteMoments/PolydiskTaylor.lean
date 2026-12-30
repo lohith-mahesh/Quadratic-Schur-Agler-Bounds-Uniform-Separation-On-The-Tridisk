@@ -117,22 +117,15 @@ theorem hasSum_taylorBlocks (f : HolomorphicPolydisk d) {z : Coordinates d}
     line_comp_const_one, line_apply, one_smul, zero_add] using hs.hasSum hmem
 
 
-/-- A uniform scalar Cauchy bound on each block, obtained by restricting to
-every line through a point of the closed unit polydisk. The constant is
-finite even for an unbounded holomorphic function on the open polydisk. -/
-theorem taylorBlocks_cauchy_bound (f : HolomorphicPolydisk d) (s : ℝ)
-    (hs : 0 < s) (hs1 : s < 1) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (z : ClosedPolydisk d),
-      ‖MvPolynomial.eval z.val (taylorBlocks f n)‖ ≤ C / s ^ n := by
+/-- The scalar Cauchy bound with a specified bound on the radius-`s` polydisk. -/
+theorem taylorBlocks_cauchy_bound_of_bound (f : HolomorphicPolydisk d) {s C : ℝ}
+    (hs : 0 < s) (hs1 : s < 1)
+    (hbound : ∀ z : Coordinates d, (∀ i, ‖z i‖ ≤ s) → ‖f z‖ ≤ C)
+    (n : ℕ) (z : ClosedPolydisk d) :
+    ‖MvPolynomial.eval z.val (taylorBlocks f n)‖ ≤ C / s ^ n := by
   let D : Set (Coordinates d) := Set.pi Set.univ (fun _ => Metric.closedBall (0 : ℂ) s)
-  have hc : IsCompact D := isCompact_univ_pi fun _ => isCompact_closedBall _ _
   have hmem (z : Coordinates d) : z ∈ D ↔ ∀ i, ‖z i‖ ≤ s := by
     simp [D, Set.mem_pi, mem_closedBall_zero_iff]
-  have hsD : D ⊆ OpenPolydisk d := fun z hz i => ((hmem z).mp hz i).trans_lt hs1
-  have hd0 : (0 : Coordinates d) ∈ D := (hmem _).mpr (by simp [hs.le])
-  obtain ⟨y, hy, hmax⟩ := hc.exists_isMaxOn ⟨0, hd0⟩ (f.analytic.continuousOn.mono hsD).norm
-  let C := ‖f y‖
-  refine ⟨C, norm_nonneg _, fun n z => ?_⟩
   let R : ℝ≥0 := ⟨s, hs.le⟩
   have hR : 0 < R := hs
   have hz : ‖z.val‖ ≤ 1 := (pi_norm_le_iff_of_nonneg zero_le_one).mpr z.property
@@ -157,12 +150,30 @@ theorem taylorBlocks_cauchy_bound (f : HolomorphicPolydisk d) (s : ℝ)
       simp only [sub_zero, norm_smul, norm_pow, norm_inv, one_div, hws]
       calc
         s⁻¹ ^ n * (s⁻¹ * ‖f (w • z.val)‖) ≤ s⁻¹ ^ n * (s⁻¹ * C) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hmax hwD)
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hbound _ ((hmem _).mp hwD))
             (inv_nonneg.mpr hs.le)) (pow_nonneg (inv_nonneg.mpr hs.le) _)
         _ = s⁻¹ ^ n * s⁻¹ * C := by ring)
   refine hb.trans_eq ?_
   rw [div_eq_mul_inv, inv_pow]
   field_simp [hs.ne']
   ring
+
+/-- A uniform scalar Cauchy bound on each block, obtained by restricting to
+every line through a point of the closed unit polydisk. The constant is
+finite even for an unbounded holomorphic function on the open polydisk. -/
+theorem taylorBlocks_cauchy_bound (f : HolomorphicPolydisk d) (s : ℝ)
+    (hs : 0 < s) (hs1 : s < 1) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (z : ClosedPolydisk d),
+      ‖MvPolynomial.eval z.val (taylorBlocks f n)‖ ≤ C / s ^ n := by
+  let D : Set (Coordinates d) := Set.pi Set.univ (fun _ => Metric.closedBall (0 : ℂ) s)
+  have hc : IsCompact D := isCompact_univ_pi fun _ => isCompact_closedBall _ _
+  have hmem (z : Coordinates d) : z ∈ D ↔ ∀ i, ‖z i‖ ≤ s := by
+    simp [D, Set.mem_pi, mem_closedBall_zero_iff]
+  have hsD : D ⊆ OpenPolydisk d := fun z hz i => ((hmem z).mp hz i).trans_lt hs1
+  have hd0 : (0 : Coordinates d) ∈ D := (hmem _).mpr (by simp [hs.le])
+  obtain ⟨y, hy, hmax⟩ := hc.exists_isMaxOn ⟨0, hd0⟩ (f.analytic.continuousOn.mono hsD).norm
+  let C := ‖f y‖
+  exact ⟨C, norm_nonneg _, taylorBlocks_cauchy_bound_of_bound f hs hs1
+    (fun z hz => hmax ((hmem z).mpr hz))⟩
 
 end Tridisk.FiniteMoments

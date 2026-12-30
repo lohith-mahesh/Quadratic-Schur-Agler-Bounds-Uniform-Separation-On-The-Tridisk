@@ -179,3 +179,5 @@ import Tridisk.ContactGeometry.DominantConstantMoment
 import Tridisk.ContactGeometry.SaturatedPinned
 import Tridisk.ContactGeometry.SaturatedQuadratic
 import Tridisk.ContactGeometry.SmallLinearBridge
+
+import Tridisk.UniformQuotient.Separation
