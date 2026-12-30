@@ -186,3 +186,11 @@ import Tridisk.FreeCoordinate.SeparatingWitness
 
 import Tridisk.ContactGeometry.OrdinaryRawNeighborhood
 import Tridisk.ContactGeometry.TorusNullBlock
+
+import Tridisk.ContactGeometry.NondegenerateContactCount
+import Tridisk.FiniteMoments.GridRationalObjective
+import Tridisk.FiniteMoments.GridScalarNecessity
+import Tridisk.FreeCoordinate.EqualHeightCurve
+import Tridisk.FreeCoordinate.HessianPerturbation
+import Tridisk.FreeCoordinate.SchurDerivative
+import Tridisk.FreeCoordinate.TorusHessianNull
