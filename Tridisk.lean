@@ -194,3 +194,11 @@ import Tridisk.FreeCoordinate.EqualHeightCurve
 import Tridisk.FreeCoordinate.HessianPerturbation
 import Tridisk.FreeCoordinate.SchurDerivative
 import Tridisk.FreeCoordinate.TorusHessianNull
+
+import Tridisk.FreeCoordinate.CayleyAngularSegment
+import Tridisk.FreeCoordinate.CheckedApproximateInverse
+import Tridisk.FreeCoordinate.FlatPatchMaximum
+import Tridisk.FreeCoordinate.FlatRatio
+import Tridisk.FreeCoordinate.HeightDifferenceDerivative
+import Tridisk.FreeCoordinate.PeakCenterGradient
+import Tridisk.FreeCoordinate.QuadraticTorusContactFace

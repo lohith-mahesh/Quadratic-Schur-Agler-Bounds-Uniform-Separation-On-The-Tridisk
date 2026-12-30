@@ -205,3 +205,6 @@ The expected counts are `[some 429, some 758, some 251, some 1888, some 81]`. Th
 
 - **§9.1.** The rational SDP objective agrees with the finite wrapped model; uncorrected sampling on any finite set misses a suitably rotated equilateral maximum.
 - **§9.3.** The scalar coefficient face with a prescribed contact and Hessian null direction inherits all real angular stationarity conditions and the full null row. A real linear functional has a maximizing point in this face that is extreme in the entire scalar coefficient ball. The equal-height inverse-function and Schur-derivative rank steps are checked with their analytic and matrix hypotheses explicit. The numerical witnesses and the complete prescribed-contact theorem remain separate.
+
+- **Appendix B.2.** The exact height matrix equals the derivative of the adjacent squared-height differences in the selected real directions. Its determinant exceeds 45 throughout the canonical rectangle. The rational center angular residual is below 10⁻⁶⁰ in each coordinate. These are partial certificates, not the eighteen-square or complementary Schur derivative replays.
+- **Appendix B.3.** The exact rational parameter, Hessian-null data, and strict local scalar maximum are checked, as is the stated ratio conditional on the scalar upper bound. The exterior and resulting global maximum are tracked separately.
