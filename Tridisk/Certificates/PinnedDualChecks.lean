@@ -108,4 +108,22 @@ set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
 theorem flatContactBase : check true = true := by decide +kernel
 
+/-- The integer dual matrices used in the semantic certificate. -/
+def dualBlockEntry (flat : Bool) (k : Fin 3) (i j : Fin 4) : Int :=
+  entry ((dualBlocks flat)[k.val]?.getD #[]) i.val j.val
+
+/-- The positive common denominator of the seventh coefficient. -/
+def parameterDenominator (flat : Bool) : Int := if flat then 21972823 else 1
+
+def parameterNumerator (flat : Bool) : Int := if flat then 532542600 else 22
+
+def baseCoefficientNumerator (flat : Bool) (i : Fin 10) : Int :=
+  (coefficientNumerators (parameterNumerator flat) (parameterDenominator flat)).getD i.val 0
+
+/-- A unit of the residual's common scale, after dividing out the
+parameter denominator, is reserved for a strict final norm bound. -/
+def strictResidualEntry (flat : Bool) (i j : Fin 10) : Int :=
+  entry (residual flat) i.val j.val -
+    if i = 0 ∧ j = 0 then parameterDenominator flat ^ 2 else 0
+
 end Tridisk.Certificates.PinnedDual

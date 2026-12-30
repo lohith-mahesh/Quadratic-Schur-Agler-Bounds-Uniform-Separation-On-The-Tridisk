@@ -62,7 +62,7 @@ This index tracks the numbered results and proof obligations of *Quadratic Schur
 | B.1, peak localization | ContactLocalization | Prove coverage by the 64 Cayley charts in each regime, rejection via interval evaluation and angular mean-value bounds, retained box containment, negative definiteness on the four peak rectangles, and independence of the lifts. Reported visits/retentions are 75122/260 and 37836/212, with no unresolved boxes. |
 | B.2, perturbation | PeakPerturbation | Check the center-gradient and uniform Hessian estimates for the true peak, the height-difference derivative determinant in (47.30,47.32), the 18-by-18 jet minor in (.0737,.0739), and the derivative Schur-block determinant in (−3.72,−3.71). Validate implicit derivatives and every nonzero pivot. |
 | B.3, flat peak | FlatPeak | Verify the rational parameter 532542600/21972823, Hessian corank one, rational null/transverse coordinates, parity, coefficient bounds, and positivity of the scalar defect away from the origin on the box. |
-| B.4, pinned dual | PinnedDual | Check exact rational positivity of the dual matrices and residual for both base polynomials. Apply the inequality on every feasible pinned Gram and use compact attainment to infer b₂<1.11. |
+| B.4, pinned dual — kernel-checked | PinnedDualBound | The exact fraction-free PSD checks for both tightened residuals and their dual blocks imply b₂² ≤ 1.2321−10⁻¹⁰ on both manuscript base polynomials and hence b₂<1.11. |
 
 ## Checked building blocks
 
@@ -173,6 +173,9 @@ These declarations are smaller than the corresponding numbered results. Status i
 | `FiniteMoments.GridLowerExample` | The exact displayed m=3, r=2⁻¹⁹ spectral-grid lower inequality, obtained with a wrapped-grid witness. This does not identify the objective of the manuscript's specific mixed Gram or assert a grid maximum. |
 | `ContactGeometry.TwoContactInterpolation` | At any two normalized tridisk contacts, an explicit disk-contractive quadratic in one original coordinate matches both values. The support consequence holds for every cutoff N≥2 and for actual commuting contractions. |
 | `ContactGeometry.ContactKernel`, `ContactVariation`, and `LocalVariationConstants` | Exact kernel and norm-controlled correction for the 48 real contact tests, with ordinary monomial chart and explicit scalar second variation coefficients. The corrected scalar comparison allows the squared operator surplus coefficient 33; the complete local rigidity theorem remains pending. |
+| `Certificates.PinnedDualBound` | The two actual base polynomials satisfy b₂ < 1.11. Fraction-free Schur steps certify the dual matrices and two tightened residuals; the real part of a feasible pinned Gram supplies the weak-duality inequality. |
+| `FiniteMoments.GridSDPTransfer`, `GridRealification`, and `GridScalarSampling` | Exact finite diagonal-grid SDP with compact attainment, the realification of the PSD constraints, and the scalar cos(2π/k) correction. |
+| `ContactGeometry.LocalDiagonalDual` | A direct diagonal Gram certificate for the real centered contact matrix. The constant-direction loss uses 1−B and yields the bound 3m+3v/(1−B). This is a step of the corrected local proof, not the complete theorem. |
 
 ## Executable triangle regression
 

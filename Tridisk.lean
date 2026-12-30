@@ -164,3 +164,9 @@ import Tridisk.ContactGeometry.LocalVariationConstants
 import Tridisk.ContactGeometry.PolynomialContactChart
 import Tridisk.ContactGeometry.TwoContactInterpolation
 import Tridisk.FiniteMoments.PinnedCoordinateChanges
+
+import Tridisk.Certificates.PinnedDualBound
+import Tridisk.ContactGeometry.LocalDiagonalDual
+import Tridisk.FiniteMoments.GridRealification
+import Tridisk.FiniteMoments.GridSDPTransfer
+import Tridisk.FiniteMoments.GridScalarSampling
