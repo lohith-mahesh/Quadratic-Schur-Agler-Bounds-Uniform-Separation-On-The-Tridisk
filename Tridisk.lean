@@ -174,3 +174,8 @@ import Tridisk.FiniteMoments.GridScalarSampling
 import Tridisk.ContactGeometry.CertifiedNormingCircle
 
 import Tridisk.ContactGeometry.FlatHessianMatrix
+
+import Tridisk.ContactGeometry.DominantConstantMoment
+import Tridisk.ContactGeometry.SaturatedPinned
+import Tridisk.ContactGeometry.SaturatedQuadratic
+import Tridisk.ContactGeometry.SmallLinearBridge
