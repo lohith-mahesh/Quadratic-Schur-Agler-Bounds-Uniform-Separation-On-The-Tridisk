@@ -170,3 +170,5 @@ import Tridisk.ContactGeometry.LocalDiagonalDual
 import Tridisk.FiniteMoments.GridRealification
 import Tridisk.FiniteMoments.GridSDPTransfer
 import Tridisk.FiniteMoments.GridScalarSampling
+
+import Tridisk.ContactGeometry.CertifiedNormingCircle
