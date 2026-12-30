@@ -205,3 +205,8 @@ import Tridisk.FreeCoordinate.QuadraticTorusContactFace
 
 import Tridisk.ContactGeometry.DominantConstant
 import Tridisk.ContactGeometry.SmallLinearTerm
+
+import Tridisk.FreeCoordinate.CanonicalPeakGeometry
+import Tridisk.FreeCoordinate.CanonicalPeakUniqueness
+import Tridisk.FreeCoordinate.ContactJetCharacterAction
+import Tridisk.FreeCoordinate.ContactJetSymmetryRank

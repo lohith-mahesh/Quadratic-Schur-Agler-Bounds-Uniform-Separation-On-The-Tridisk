@@ -1,5 +1,6 @@
 import Tridisk.FreeCoordinate.PeakIntervalCharts
 import Tridisk.FreeCoordinate.ContactSymmetry
+import Tridisk.FreeCoordinate.PeakCenterGradient
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! The selected height-difference Jacobian is invertible throughout
@@ -170,5 +171,48 @@ theorem selectedHeightJacobian_det_gt {t : Fin 3 → ℝ}
     exact_mod_cast determinantData
   exact (mul_lt_mul_left (show (0 : ℝ) < (peakScale : ℝ) by exact_mod_cast peakScale_pos)).mp
     (by simpa only [mul_comm (45 : ℝ)] using hdata.trans_le h.1)
+
+
+private def heightCenterBox : Fin 3 → Interval :=
+  ![⟨1355977833,1355977836⟩,⟨239928107,239928110⟩,⟨2545351990,2545351993⟩]
+
+private def tightHeightEnclosure (i j : Fin 3) : Interval :=
+  ((heightEntry i j).enclose (fun k => chartInterval (peakTurns k) (heightCenterBox k))).re
+
+private theorem tightDeterminantData :
+    4730*peakScale < 100*(determinantInterval tightHeightEnclosure).lower ∧
+      100*(determinantInterval tightHeightEnclosure).upper < 4732*peakScale := by
+  decide +kernel
+
+/-- The printed determinant enclosure on the tiny canonical maximum
+neighborhood. The broad-rectangle certificate supplies a separate
+positivity check without assuming the center localization. -/
+theorem selectedHeightJacobian_det_interval {t : Fin 3 → ℝ}
+    (ht : ∀ i, |t i-peakRationalCenter i| < 1/(10^55 : ℝ)) :
+    let det := (selectedHeightJacobian (fun i => chart (peakTurns i) (t i))).det
+    (473/10 : ℝ) < det ∧ det < (1183/25 : ℝ) := by
+  have hs : (0 : ℝ) < peakScale := by exact_mod_cast peakScale_pos
+  have hb i : (heightCenterBox i).Encloses peakScale (t i) := by
+    obtain ⟨hl,hu⟩ := abs_lt.mp (ht i)
+    have hl' : peakRationalCenter i-1/10^55 ≤ t i := by linarith only [hl]
+    have hu' : t i ≤ peakRationalCenter i+1/10^55 := by linarith only [hu]
+    have hc : ((heightCenterBox i).lower : ℝ) ≤ peakScale*(peakRationalCenter i-1/10^55) := by
+      fin_cases i <;> norm_num [heightCenterBox,peakScale,peakRationalCenter]
+    have hd : (peakScale : ℝ)*(peakRationalCenter i+1/10^55) ≤ (heightCenterBox i).upper := by
+      fin_cases i <;> norm_num [heightCenterBox,peakScale,peakRationalCenter]
+    exact ⟨hc.trans (mul_le_mul_of_nonneg_left hl' hs.le),(mul_le_mul_of_nonneg_left hu' hs.le).trans hd⟩
+  have h := determinantInterval_sound (A := tightHeightEnclosure) (M := selectedHeightJacobian
+    (fun i => chart (peakTurns i) (t i))) fun i j =>
+      ((heightEntry i j).encloses (fun k => chartInterval_sound (peakTurns k) (hb k))).1
+  have hl : 4730*(peakScale : ℝ) < 100*(determinantInterval tightHeightEnclosure).lower := by
+    exact_mod_cast tightDeterminantData.1
+  have hu : 100*((determinantInterval tightHeightEnclosure).upper : ℝ) < 4732*peakScale := by
+    exact_mod_cast tightDeterminantData.2
+  dsimp only
+  constructor
+  · apply (mul_lt_mul_left hs).mp
+    linarith only [hl,h.1]
+  · apply (mul_lt_mul_left hs).mp
+    linarith only [hu,h.2]
 
 end Tridisk.FreeCoordinate
