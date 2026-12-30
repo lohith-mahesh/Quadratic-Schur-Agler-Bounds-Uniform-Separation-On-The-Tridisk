@@ -84,7 +84,7 @@ private theorem jetResidualBox_sound {t : Fin 3 → ℝ}
     norm_num [inverseEntryBox,jetMinorApproxInverse]
   exact Interval.encloses_mul jetMinorScale_pos hInv (jetMinorEntry_sound ht k j (h k j))
 
-private theorem jetResidual_norm {t : Fin 3 → ℝ}
+theorem jetResidual_norm {t : Fin 3 → ℝ}
     (ht : jetMinorParameterBox.Encloses jetMinorScale t)
     (h : ∀ i j, jetMinorEntryCheck i j = true)
     (hR : ∀ i, jetResidualCap i * 10^30 ≤ jetMinorScale) (i : Fin 18) :
@@ -110,7 +110,7 @@ private theorem jetResidual_norm {t : Fin 3 → ℝ}
       rw [mul_one_div]
       exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 10^30)).2 hr
 
-private theorem jetInverse_norm (hC : ∀ i, jetInverseCap i ≤ 167 * 10^35) (i : Fin 18) :
+theorem jetInverse_norm (hC : ∀ i, jetInverseCap i ≤ 167 * 10^35) (i : Fin 18) :
     ∑ j, |jetMinorApproxInverse i j| ≤ (167 : ℝ) := by
   have h := hC i
   rw [jetInverseCap,finIntSum] at h

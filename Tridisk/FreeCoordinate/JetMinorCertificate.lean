@@ -65,6 +65,15 @@ theorem selectedJetMinor_entries {t : Fin 3 → ℝ}
     (jetMinorEntryBox i j).Encloses jetMinorScale (selectedJetMinor t i j) :=
   selectedJetMinor_entry_of_check (peakTinyInJetMinorBox t ht) i j (jetMinorEntry_checked i j)
 
+theorem selectedJetMinor_residual_norm {t : Fin 3 → ℝ}
+    (ht : ∀ i, |t i - peakRationalCenter i| < 1 / (10^55 : ℝ)) (i : Fin 18) :
+    ∑ j, |(1-jetMinorApproxInverse*selectedJetMinor t) i j| ≤ 1/(10^30 : ℝ) :=
+  jetResidual_norm (peakTinyInJetMinorBox t ht) jetMinorEntry_checked jetMinorResidual_checked i
+
+theorem selectedJetMinor_inverse_norm (i : Fin 18) :
+    ∑ j, |jetMinorApproxInverse i j| ≤ (167 : ℝ) :=
+  jetInverse_norm jetMinorInverse_checked i
+
 theorem selectedJetMinor_certified {t : Fin 3 → ℝ}
     (ht : ∀ i, |t i-peakRationalCenter i| < 1/(10^55 : ℝ)) :
     Function.Injective (fun x => selectedJetMinor t *ᵥ x) :=
