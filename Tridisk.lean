@@ -156,3 +156,11 @@ import Tridisk.UniformQuotient.LowDimensionalClosure
 import Tridisk.UniformQuotient.MarkedPaths
 import Tridisk.UniformQuotient.NilpotentWitnesses
 import Tridisk.UniformQuotient.PolynomialCompatibility
+
+import Tridisk.ContactGeometry.ContactKernel
+import Tridisk.ContactGeometry.ContactVariation
+import Tridisk.ContactGeometry.LocalSpectralGap
+import Tridisk.ContactGeometry.LocalVariationConstants
+import Tridisk.ContactGeometry.PolynomialContactChart
+import Tridisk.ContactGeometry.TwoContactInterpolation
+import Tridisk.FiniteMoments.PinnedCoordinateChanges
