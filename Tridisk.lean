@@ -36,6 +36,7 @@ import Tridisk.Certificates.DyadicIntervals
 import Tridisk.Certificates.IntervalExpressions
 import Tridisk.Certificates.IntervalJets
 import Tridisk.Certificates.TriangleDerivativeChecks
+import Tridisk.Certificates.TriangleTraversal.MixedCurvature
 import Tridisk.Certificates.BalancedPlane
 import Tridisk.Certificates.PinnedDualChecks
 import Tridisk.UniformQuotient.RankOrders

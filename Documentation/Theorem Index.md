@@ -189,7 +189,7 @@ open Tridisk.Certificates.TriangleDerivativeChecks
   check .epsilonSlope, check .mixedCurvature]
 ```
 
-The expected counts are `[some 429, some 758, some 251, some 1888, some 81]`. This evaluation is not a proof of the five traversal premises.
+The expected counts are `[some 429, some 758, some 251, some 1888, some 81]`. The theorem `Tridisk.Certificates.TriangleDerivativeChecks.MixedCurvature.count` proves the last equality in the kernel. The other four equalities are executable regression checks. None of the five evaluations is used as evidence for the independently proved derivative bounds.
 
 ## Completion criteria
 
