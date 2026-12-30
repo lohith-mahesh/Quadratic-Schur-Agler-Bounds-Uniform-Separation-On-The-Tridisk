@@ -217,4 +217,6 @@ import Tridisk.FreeCoordinate.EqualHeightCoordinates
 import Tridisk.FreeCoordinate.PeakRectangleTransport
 import Tridisk.FreeCoordinate.SchurFirstVariation
 
-
+import Tridisk.FreeCoordinate.ChartFreeLift
+import Tridisk.FreeCoordinate.FourContactBaseCertificate
+import Tridisk.FreeCoordinate.FourContactPinned
