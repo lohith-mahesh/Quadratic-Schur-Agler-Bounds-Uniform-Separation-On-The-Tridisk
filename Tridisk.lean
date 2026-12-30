@@ -181,3 +181,5 @@ import Tridisk.ContactGeometry.SaturatedQuadratic
 import Tridisk.ContactGeometry.SmallLinearBridge
 
 import Tridisk.UniformQuotient.Separation
+
+import Tridisk.FreeCoordinate.SeparatingWitness
