@@ -61,6 +61,40 @@ theorem flatRawDefect_shifted_pos (x y t : ℝ)
   unfold α β κ
   ring_nf; exact le_rfl
 
+/-- The local bound on the larger box in the shifted transverse coordinates. -/
+theorem flatPatch_local_maximum_of_shift (x y t : ℝ)
+    (hx : |x - (nullTransverse flatParameter 0 : ℝ) * t| ≤ 2/25)
+    (hy : |y - (nullTransverse flatParameter 1 : ℝ) * t| ≤ 2/25)
+    (ht : |t| ≤ 2/25) :
+    ‖flatSignedValue (flatCayley x) (flatCayley y) (flatCayley t)‖ ≤
+      978 + (flatParameter : ℝ) := by
+  let a : ℝ := nullTransverse flatParameter 0
+  let b : ℝ := nullTransverse flatParameter 1
+  let u := x - a*t
+  let v := y - b*t
+  have hu : |u| ≤ 2/25 := hx
+  have hv : |v| ≤ 2/25 := hy
+  by_cases hzero : u=0 ∧ v=0 ∧ t=0
+  · obtain ⟨hu0,hv0,ht0⟩ := hzero
+    have hx0 : x=0 := by simpa [u,ht0] using hu0
+    have hy0 : y=0 := by simpa [v,ht0] using hv0
+    subst x y t
+    have h : flatSignedValue (flatCayley 0) (flatCayley 0) (flatCayley 0) =
+        ((978+(flatParameter : ℝ) : ℝ):ℂ) := by
+      simp [flatSignedValue,flatCayley,flatUpper,flatLower]
+      ring
+    rw [h, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg (by norm_num [flatParameter])]
+  have hp := flatRawDefect_shifted_pos u v t hu hv ht hzero
+  rw [show u+(nullTransverse flatParameter 0 : ℝ)*t = x by unfold u a; ring,
+      show v+(nullTransverse flatParameter 1 : ℝ)*t = y by unfold v b; ring,
+      flatRawDefect_eq_normSq] at hp
+  have hval := pos_of_mul_pos_left hp (by positivity :
+    0 ≤ (1+x^2)^2 * (1+y^2)^2 * (1+t^2)^2)
+  rw [← Complex.norm_mul_self_eq_normSq] at hval
+  have hc : (0:ℝ) ≤ 978+(flatParameter : ℝ) := by norm_num [flatParameter]
+  nlinarith only [hval,hc,norm_nonneg (flatSignedValue (flatCayley x) (flatCayley y) (flatCayley t))]
+
 theorem flatPatch_local_maximum (x y t : ℝ)
     (hx : |x| ≤ 45/1000) (hy : |y| ≤ 45/1000) (ht : |t| ≤ 45/1000) :
     ‖flatSignedValue (flatCayley x) (flatCayley y) (flatCayley t)‖ ≤
@@ -90,25 +124,6 @@ theorem flatPatch_local_maximum (x y t : ℝ)
       add_le_add hy (mul_le_mul bound_b ht (abs_nonneg _) (by norm_num))
     _ ≤ _ := by norm_num
   have htt : |t| ≤ 2/25 := ht.trans (by norm_num)
-  by_cases hzero : u=0 ∧ v=0 ∧ t=0
-  · obtain ⟨hu0,hv0,ht0⟩ := hzero
-    have hx0 : x=0 := by simpa [u,ht0] using hu0
-    have hy0 : y=0 := by simpa [v,ht0] using hv0
-    subst x y t
-    have h : flatSignedValue (flatCayley 0) (flatCayley 0) (flatCayley 0) =
-        ((978+(flatParameter : ℝ) : ℝ):ℂ) := by
-      simp [flatSignedValue,flatCayley,flatUpper,flatLower]
-      ring
-    rw [h, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_nonneg (by norm_num [flatParameter])]
-  have hp := flatRawDefect_shifted_pos u v t hu hv htt hzero
-  rw [show u+(nullTransverse flatParameter 0 : ℝ)*t = x by unfold u a; ring,
-      show v+(nullTransverse flatParameter 1 : ℝ)*t = y by unfold v b; ring,
-      flatRawDefect_eq_normSq] at hp
-  have hval := pos_of_mul_pos_left hp (by positivity :
-    0 ≤ (1+x^2)^2 * (1+y^2)^2 * (1+t^2)^2)
-  rw [← Complex.norm_mul_self_eq_normSq] at hval
-  have hc : (0:ℝ) ≤ 978+(flatParameter : ℝ) := by norm_num [flatParameter]
-  nlinarith only [hval,hc,norm_nonneg (flatSignedValue (flatCayley x) (flatCayley y) (flatCayley t))]
+  exact flatPatch_local_maximum_of_shift x y t hu hv htt
 
 end Tridisk.FreeCoordinate
