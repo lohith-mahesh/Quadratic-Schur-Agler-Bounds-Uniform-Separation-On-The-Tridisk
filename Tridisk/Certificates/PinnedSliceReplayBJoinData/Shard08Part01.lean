@@ -1,0 +1,2 @@
+import Tridisk.Certificates.PinnedSliceReplayBJoinData.Shard08Part01Block66
+import Tridisk.Certificates.PinnedSliceReplayBJoinData.Shard08Part01Block67
