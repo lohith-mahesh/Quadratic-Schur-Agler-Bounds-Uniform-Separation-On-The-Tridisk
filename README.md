@@ -1,8 +1,8 @@
 # Tridisk Schur–Agler Formalization
 
-**All numbered results (2.1–10.2) are kernel-checked in Lean `v4.19.0`, with zero `sorry`s and only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. The unrestricted equality $C_2(3)=\gamma$ remains open.**
+The Lean development uses the pinned `v4.19.0` toolchain. For the unrestricted quadratic tridisk constant, the checked bounds are $\gamma \le C_2(3) \le 1.23798$; the exact value remains open.
 
-Lean 4 formalization of the results in *Quadratic Schur–Agler bounds and uniform separation on the tridisk*. This repository contains the formal development and its documentation.
+Lean 4 formalization of the results in *Quadratic Schur–Agler bounds and uniform separation on the tridisk*. This repository contains the formal development, [manuscript v10](Quadratic%20Schur%E2%80%93Agler%20Bounds%20%26%20Uniform%20Separation%20On%20The%20Tridisk%20Research%20Manuscript.pdf), and its documentation.
 
 ## Build
 
@@ -18,7 +18,7 @@ The cache is optional; without it, Lake builds the dependencies from source. The
 
 ## Scope
 
-See the [Theorem Index](Documentation/Theorem%20Index.md) for each manuscript statement, its dependencies, and its current status. The homogeneous problem, the real graded family, and the free fourth-coordinate relaxation are separate statements.
+See the [Theorem Index](Documentation/Theorem%20Index.md) for each manuscript statement, the matching Lean declarations, and the scope that has been kernel-checked. The main `Tridisk` import exposes the v10 additions, including full permutation symmetry and the explicit pinned rigidity radius `1/4000`. The homogeneous problem, the real graded family, and the free fourth-coordinate relaxation are separate statements.
 
 ## Credits
 

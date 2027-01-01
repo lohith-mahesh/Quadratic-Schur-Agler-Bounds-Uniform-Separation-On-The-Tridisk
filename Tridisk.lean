@@ -229,3 +229,12 @@ import Tridisk.FreeCoordinate.ContactJetVariation
 import Tridisk.FreeCoordinate.SchurSolveBounds
 
 import Tridisk.FreeCoordinate.SchurDerivativeCertificate
+
+import Tridisk.MixedDegree.PinnedSliceUniversalBound
+import Tridisk.MixedDegree.MissingMixedCoefficientOperator
+import Tridisk.Homogeneous.FourVariableLeafBound
+import Tridisk.FiniteMoments.FirstExactPinnedLevelFreeCertified
+import Tridisk.FiniteMoments.PinnedRankFive
+import Tridisk.FreeCoordinate.LocalFreeObstruction
+import Tridisk.ContactGeometry.ExplicitLocalRigidity
+import Tridisk.MixedDegree.FullPermutationSymmetry
