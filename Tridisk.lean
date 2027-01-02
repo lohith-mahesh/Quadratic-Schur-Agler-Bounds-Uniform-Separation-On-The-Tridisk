@@ -245,3 +245,4 @@ import Tridisk.ContactGeometry.ExplicitLocalRigidity
 import Tridisk.MixedDegree.FullPermutationSymmetry
 import Tridisk.MixedDegree.FullSymmetricEnvelope
 import Tridisk.Certificates.SymmetricPdfCap
+import Tridisk.Certificates.SymmetricHistoricalInterpolation
