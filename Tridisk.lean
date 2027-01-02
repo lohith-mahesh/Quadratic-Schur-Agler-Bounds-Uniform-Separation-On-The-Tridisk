@@ -189,6 +189,8 @@ import Tridisk.ContactGeometry.OrdinaryRawNeighborhood
 import Tridisk.ContactGeometry.TorusNullBlock
 
 import Tridisk.ContactGeometry.NondegenerateContactCount
+import Tridisk.ContactGeometry.FourContactAffineInterpolation
+import Tridisk.ContactGeometry.ConditionalExteriorCertificate
 import Tridisk.FiniteMoments.GridRationalObjective
 import Tridisk.FiniteMoments.GridScalarNecessity
 import Tridisk.FreeCoordinate.EqualHeightCurve
@@ -213,6 +215,7 @@ import Tridisk.FreeCoordinate.ContactJetCharacterAction
 import Tridisk.FreeCoordinate.ContactJetSymmetryRank
 
 import Tridisk.ContactGeometry.SupportingNormalBounds
+import Tridisk.ContactGeometry.PinnedGramSupportingNormal
 import Tridisk.FreeCoordinate.CanonicalFourMaxima
 import Tridisk.FreeCoordinate.EqualHeightCoordinates
 import Tridisk.FreeCoordinate.PeakRectangleTransport
@@ -238,3 +241,4 @@ import Tridisk.FiniteMoments.PinnedRankFive
 import Tridisk.FreeCoordinate.LocalFreeObstruction
 import Tridisk.ContactGeometry.ExplicitLocalRigidity
 import Tridisk.MixedDegree.FullPermutationSymmetry
+import Tridisk.MixedDegree.SymmetricConstantEnvelope
