@@ -19,6 +19,16 @@ noncomputable def pinnedSliceUniversalCertificate : PinnedSliceCompleteCertifica
     (fun i => pinnedSliceReplayMJoins_checked i) (fun i => pinnedSliceReplayBJoins_checked i)
     (fun i => pinnedSliceReplayPolygonJoins_checked i) pinnedSliceReplayRoot_checked
 
+/-- Manuscript Theorem 4.1, including the common scalar envelope at the exact
+polydisk norm budget, for each choice of distinguished coordinate. -/
+theorem quadratic_torus_slice_envelope_pinnedSliceUpperBound (p : Polynomial 3)
+    (hp : p.totalDegree ≤ 2) (i : Fin 3) :
+    ∃ A C : ℝ, 0 ≤ A ∧ 0 ≤ C ∧ A+C ≤ (61899/50000)*(polydiskNorm p).toReal ∧
+      ∀ (z : Torus 3) (w : ℂ),
+        ‖MvPolynomial.eval (Function.update z.val i w) p‖ ≤ A+C*‖w‖^2 :=
+  quadratic_torus_slice_envelope_of_chart
+    (pinnedSliceChartBound_of_certificate pinnedSliceUniversalCertificate) p hp i
+
 /-- Every tridisk quadratic satisfies the improved exact pinned-slice
 estimate (61899/50000=1.23798). -/
 theorem quadratic_schurAgler_le_pinnedSliceUpperBound (p : Polynomial 3)
