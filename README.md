@@ -14,11 +14,41 @@ lake build
 lake env lean Tridisk/Verification/Axioms.lean
 ```
 
-The cache is optional; without it, Lake builds the dependencies from source. The development uses kernel-checked proofs. Computational checks prove the specified acceptance predicates; a numerical check does not substitute for the proof that its predicate implies the corresponding analytic conclusion.
+The cache is optional; without it, Lake builds the dependencies from source. The final command audits the axiom dependencies of the project theorems exposed by `import Tridisk`. The Lean build checks proofs of the certificate acceptance predicates and the implications from those predicates to the stated bounds. The independent Python replays below check the finite data, not those implications.
 
 ## Scope
 
-See the [Theorem Index](Documentation/Theorem%20Index.md) for each manuscript statement, the matching Lean declarations, and the scope that has been kernel-checked. The main `Tridisk` import exposes the v10 additions, including full permutation symmetry and the explicit pinned rigidity radius `1/4000`. The homogeneous problem, the real graded family, and the free fourth-coordinate relaxation are separate statements.
+See the [Theorem Index](Documentation/Theorem%20Index.md) for the correspondence between manuscript statements and Lean declarations, including intermediate results and qualifications where the formal statement differs from the printed one. The main `Tridisk` import exposes the v10 additions, including full permutation symmetry and the explicit pinned rigidity radius `1/4000`. The homogeneous problem, the real graded family, and the free fourth-coordinate relaxation are separate statements.
+
+## Replay the manuscript certificates
+
+The manuscript PDF embeds `certificates.zip`. Download the PDF, then extract the attachment with a PDF viewer that supports embedded files, or run the following from the repository root with Poppler's `pdfdetach`, `unzip`, and Python 3 (with `venv` and `pip`) installed:
+
+```sh
+pdfdetach -savefile certificates.zip -o certificates.zip \
+  'Quadratic Schur–Agler Bounds & Uniform Separation On The Tridisk Research Manuscript.pdf'
+unzip certificates.zip -d certificate-replay
+cd certificate-replay
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy sympy
+.venv/bin/python verify_slice.py
+.venv/bin/python verify_symmetry.py
+.venv/bin/python verify_pinned.py
+```
+
+Do not use `python -O`: the checkers use assertions. Once the dependencies are installed, the checks run offline. Expected results:
+
+| Replay | What it checks |
+| --- | --- |
+| `verify_slice.py` | Excess over one of `11899/50000`, giving the certified bound `61899/50000 = 1.23798`. |
+| `verify_symmetry.py` | A large-parameter certificate with 329 vertices and 212 rectangles, giving a cap strictly below `49/40`. The small-parameter argument is analytic. |
+| `verify_pinned.py` | The scalar contact and level-four dual squared value `448/3`, and the level-three primal squared value `15128787/100000`. |
+
+The archive's own README lists further diagnostics. The replays are independent of the Lean build.
+
+## Literature comparison
+
+For the real Varopoulos subclass on the tridisk, Gupta and Ray in [arXiv v2, Remark 3.5](https://arxiv.org/pdf/1611.06726v2#page=11) report the earlier Holbrook–Schoch value as `1.2313`; [arXiv v3, Remark 3.6](https://arxiv.org/pdf/1611.06726v3#page=17) and the [published Remark 3.6](https://www.numdam.org/article/AIF_2018__68_6_2613_0.pdf#page=18) report `1.2323`. At the literal mixed-monomial coefficient `−2.5959` mentioned in those remarks (with square coefficients one), Proposition 2.3 and equation (2) of the manuscript give a ratio of approximately `1.231274`. This calculation is for the stated coefficient, not a verification of the unpublished result. Neither reported decimal is an input to the manuscript's bounds or the Lean development.
 
 ## Credits
 
