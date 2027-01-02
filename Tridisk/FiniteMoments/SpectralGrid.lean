@@ -61,11 +61,11 @@ private theorem wrap_word_ball {N : ℕ} (w : ℂ) (s : List (Fin 3)) (hs : s.le
     apply wrap_single_ball
     simp [wordExponent, add_comm]
 
-private noncomputable def polynomialBox (N : ℕ) (p : Polynomial 3) : Box (N+1) → ℂ :=
+noncomputable def polynomialBox (N : ℕ) (p : Polynomial 3) : Box (N+1) → ℂ :=
   p.sum fun m c =>
     if hm : degree (m : Exponent 3) ≤ N then Pi.single (ballEmbedding N ⟨m, hm⟩) c else 0
 
-private theorem polynomialBox_restrict (N : ℕ) (p : Polynomial 3) :
+theorem polynomialBox_restrict (N : ℕ) (p : Polynomial 3) :
     polynomialBox N p ∘ ballEmbedding N = polynomialVector N p := by
   classical
   funext b
@@ -86,7 +86,7 @@ private theorem polynomialBox_restrict (N : ℕ) (p : Polynomial 3) :
   · intro h
     simp [MvPolynomial.not_mem_support_iff.mp h]
 
-private theorem evaluate_wrappedTuple {N : ℕ} {G : Matrix (Box (N+1)) (Box (N+1)) ℂ}
+theorem evaluate_wrappedTuple {N : ℕ} {G : Matrix (Box (N+1)) (Box (N+1)) ℂ}
     (hG : G.PosSemidef) (w : ℂ) (h : ∀ i x, energy G (wrap w i x) ≤ energy G x)
     (p : Polynomial 3) (hp : p.totalDegree ≤ N) :
     evaluate p (wrappedTuple hG w h)
@@ -112,7 +112,7 @@ private theorem energy_single {ι : Type*} [Fintype ι] [DecidableEq ι] (G : Ma
   simp [energy, form, ← Pi.single_star, Matrix.mulVec_single_one,
     single_one_dotProduct]
 
-private theorem mix_unit {N : ℕ} {G : Gram 3 N} (hG : IsFeasibleGram G)
+theorem mix_unit {N : ℕ} {G : Gram 3 N} (hG : IsFeasibleGram G)
     (a η : ℝ) :
     energy (mix a η (extendGram G)) (Pi.single (ballEmbedding N (constantIndex 3 N)) 1) = 1 := by
   classical

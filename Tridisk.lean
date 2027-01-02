@@ -153,6 +153,7 @@ import Tridisk.FiniteMoments.GridSlack
 import Tridisk.FiniteMoments.SpectralGrid
 
 import Tridisk.FiniteMoments.GridLowerExample
+import Tridisk.FiniteMoments.ManuscriptGridWitness
 import Tridisk.UniformQuotient.LowDimensionalClosure
 import Tridisk.UniformQuotient.MarkedPaths
 import Tridisk.UniformQuotient.NilpotentWitnesses
@@ -216,6 +217,7 @@ import Tridisk.FreeCoordinate.ContactJetSymmetryRank
 
 import Tridisk.ContactGeometry.SupportingNormalBounds
 import Tridisk.ContactGeometry.PinnedGramSupportingNormal
+import Tridisk.ContactGeometry.PinnedGramFourContactSecondVariation
 import Tridisk.FreeCoordinate.CanonicalFourMaxima
 import Tridisk.FreeCoordinate.EqualHeightCoordinates
 import Tridisk.FreeCoordinate.PeakRectangleTransport
@@ -241,4 +243,4 @@ import Tridisk.FiniteMoments.PinnedRankFive
 import Tridisk.FreeCoordinate.LocalFreeObstruction
 import Tridisk.ContactGeometry.ExplicitLocalRigidity
 import Tridisk.MixedDegree.FullPermutationSymmetry
-import Tridisk.MixedDegree.SymmetricConstantEnvelope
+import Tridisk.MixedDegree.FullSymmetricEnvelope

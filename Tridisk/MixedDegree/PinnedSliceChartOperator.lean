@@ -123,9 +123,13 @@ private theorem homogeneous_chart_eval (p : Polynomial 3) (d b : Polynomial 2) (
   field_simp
   ring
 
-private theorem chart_operator_at_budget (hchart : PinnedSliceChartBound) (p : Polynomial 3)
+private theorem pinned_chart_envelope_at_budget (hchart : PinnedSliceChartBound) (p : Polynomial 3)
     (hp : p.totalDegree ≤ 2) (S : ℝ) (hS : 0 < S) (hBudget : (polydiskNorm p).toReal < S) :
-    schurAglerNorm p ≤ ENNReal.ofReal ((61899/50000)*S) := by
+    ∃ (d b : Polynomial 2) (a : ℂ) (A C : ℝ),
+      p = pinnedSlicePolynomial d b a ∧ 0 ≤ A ∧ 0 ≤ C ∧ ‖a‖ ≤ C ∧
+      A+C ≤ (61899/50000)*S ∧
+      ∀ x y : ℂ, ‖x‖ = 1 → ‖y‖ = 1 → ∀ u : ℂ,
+        ‖eval ![x,y] d + eval ![x,y] b*u + a*u^2‖ ≤ A+C*‖u‖^2 := by
   obtain ⟨d,b,a,D,B,hpform,hD,hB⟩ := pinned_chart_representation p hp
   let c : ℂ := (S : ℂ)⁻¹
   have hscale (w : ℂ) : ‖c*w‖ = ‖w‖ / S := by
@@ -167,8 +171,10 @@ private theorem chart_operator_at_budget (hchart : PinnedSliceChartBound) (p : P
   have ha' : ‖a‖ ≤ S*C := by
     rw [hscale] at ha
     simpa [mul_comm] using (div_le_iff₀ hS).mp ha
-  rw [hpform]
-  refine (schurAglerNorm_pinnedSlice_le d b a (S*A) (S*C) hA' hC' ha' ?_).trans ?_
+  refine ⟨d,b,a,S*A,S*C,hpform,hA',hC',ha',?_,?_⟩
+  · calc
+      _ = (A+C)*S := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right hsum hS.le
   · intro x y hx hy u
     let z : Torus 3 := ⟨![1,x,y], by intro i; fin_cases i <;> simp [hx,hy]⟩
     have h := henv z u
@@ -177,10 +183,119 @@ private theorem chart_operator_at_budget (hchart : PinnedSliceChartBound) (p : P
     rw [hD, hB] at h
     refine ((div_le_iff₀ hS).mp h).trans_eq ?_
     ring
-  · apply ENNReal.ofReal_le_ofReal
-    calc
-      _ = (A+C)*S := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right hsum hS.le
+
+private theorem chart_operator_at_budget (hchart : PinnedSliceChartBound) (p : Polynomial 3)
+    (hp : p.totalDegree ≤ 2) (S : ℝ) (hS : 0 < S) (hBudget : (polydiskNorm p).toReal < S) :
+    schurAglerNorm p ≤ ENNReal.ofReal ((61899/50000)*S) := by
+  obtain ⟨d,b,a,A,C,hform,hA,hC,ha,hAC,hdom⟩ :=
+    pinned_chart_envelope_at_budget hchart p hp S hS hBudget
+  rw [hform]
+  exact (schurAglerNorm_pinnedSlice_le d b a A C hA hC ha hdom).trans (ENNReal.ofReal_le_ofReal hAC)
+
+/-- A common relaxed majorant at every positive tolerance gives an exact-budget
+majorant. Minimization on a fixed compact rectangle avoids requiring a
+strictly positive real normalization at the exact budget. -/
+private theorem exactEnvelope_of_relaxed {ι κ : Type} (F : ι → κ → ℝ) (g : κ → ℝ)
+    (R : ℝ)
+    (h : ∀ e : ℝ, 0 < e → ∃ A C : ℝ, 0 ≤ A ∧ 0 ≤ C ∧ A+C ≤ R+e ∧
+      ∀ z w, F z w ≤ A+C*g w) :
+    ∃ A C : ℝ, 0 ≤ A ∧ 0 ≤ C ∧ A+C ≤ R ∧ ∀ z w, F z w ≤ A+C*g w := by
+  let box : Set (ℝ × ℝ) := Set.Icc (0, 0) (R+1, R+1)
+  let feasible : Set (ℝ × ℝ) := box ∩ ⋂ z : ι, ⋂ w : κ, {x | F z w ≤ x.1+x.2*g w}
+  have hbox : IsCompact box := isCompact_Icc
+  have hc : IsCompact feasible := hbox.inter_right (isClosed_iInter fun z =>
+    isClosed_iInter fun w => isClosed_le continuous_const
+      (continuous_fst.add (continuous_snd.mul continuous_const)))
+  have hmem (A C : ℝ) (hA : 0 ≤ A) (hC : 0 ≤ C) (hs : A+C ≤ R+1)
+      (hdom : ∀ z w, F z w ≤ A+C*g w) : (A,C) ∈ feasible := by
+    change (A,C) ∈ box ∧ (A,C) ∈ ⋂ z : ι, ⋂ w : κ, {x | F z w ≤ x.1+x.2*g w}
+    refine ⟨⟨⟨hA,hC⟩,⟨?_,?_⟩⟩, by simpa using hdom⟩
+    · change A ≤ R+1
+      linarith
+    · change C ≤ R+1
+      linarith
+  have hn : feasible.Nonempty := by
+    obtain ⟨A,C,hA,hC,hs,hh⟩ := h 1 zero_lt_one
+    exact ⟨(A,C),hmem A C hA hC hs hh⟩
+  obtain ⟨⟨A,C⟩,hx,hmin⟩ := hc.exists_isMinOn hn
+    (continuous_fst.add continuous_snd : Continuous fun x : ℝ × ℝ => x.1+x.2).continuousOn
+  have hx' : (A,C) ∈ box ∧ ∀ z w, F z w ≤ A+C*g w := by simpa [feasible] using hx
+  refine ⟨A,C,hx'.1.1.1,hx'.1.1.2,le_of_forall_pos_le_add fun e he => ?_,hx'.2⟩
+  obtain ⟨a,c,ha,hc,hs,hh⟩ := h (min e 1) (lt_min he zero_lt_one)
+  have hm := hmin (hmem a c ha hc (hs.trans (add_le_add_left (min_le_right _ _) _)) hh)
+  exact hm.trans (hs.trans (add_le_add_left (min_le_left _ _) _))
+
+private theorem pinnedSlice_last_torus_envelope (hchart : PinnedSliceChartBound)
+    (p : Polynomial 3) (hp : p.totalDegree ≤ 2) :
+    ∃ A C : ℝ, 0 ≤ A ∧ 0 ≤ C ∧ A+C ≤ (61899/50000)*(polydiskNorm p).toReal ∧
+      ∀ (z : Torus 3) (w : ℂ),
+        ‖eval (Function.update z.val (2 : Fin 3) w) p‖ ≤ A+C*‖w‖^2 := by
+  let K : ℝ := 61899/50000
+  let S : ℝ := (polydiskNorm p).toReal
+  have hK : 0 < K := by norm_num [K]
+  have hS : 0 ≤ S := ENNReal.toReal_nonneg
+  apply exactEnvelope_of_relaxed
+    (fun (z : Torus 3) (w : ℂ) => ‖eval (Function.update z.val (2 : Fin 3) w) p‖)
+    (fun w => ‖w‖^2) (K*S)
+  intro e he
+  let S' := S + e/K
+  have hSS' : S < S' := lt_add_of_pos_right _ (div_pos he hK)
+  have hS' : 0 < S' := hS.trans_lt hSS'
+  obtain ⟨d,b,a,A,C,hform,hA,hC,_,hAC,hdom⟩ :=
+    pinned_chart_envelope_at_budget hchart p hp S' hS' hSS'
+  have hKS' : K*S' = K*S+e := by
+    dsimp only [S']
+    rw [mul_add, mul_div_cancel₀ _ hK.ne']
+  refine ⟨A,C,hA,hC,hAC.trans_eq hKS',fun z w => ?_⟩
+  have hv : Function.update z.val (2 : Fin 3) w = ![z.val 0,z.val 1,w] := by
+    funext j
+    fin_cases j <;> simp
+  rw [hform,hv,eval_pinned_chart]
+  exact hdom _ _ (z.property 0) (z.property 1) w
+
+/-- Exact-budget scalar envelope for any distinguished coordinate.
+The other two coordinates are restricted to the torus; the distinguished
+coordinate ranges over all complex numbers. -/
+theorem quadratic_torus_slice_envelope_of_chart (hchart : PinnedSliceChartBound)
+    (p : Polynomial 3) (hp : p.totalDegree ≤ 2) (i : Fin 3) :
+    ∃ A C : ℝ, 0 ≤ A ∧ 0 ≤ C ∧ A+C ≤ (61899/50000)*(polydiskNorm p).toReal ∧
+      ∀ (z : Torus 3) (w : ℂ),
+        ‖eval (Function.update z.val i w) p‖ ≤ A+C*‖w‖^2 := by
+  let σ : Equiv.Perm (Fin 3) := Equiv.swap i 2
+  have hi : σ i = 2 := Equiv.swap_apply_left _ _
+  have hi' : σ.symm 2 = i := (σ.symm_apply_eq).mpr hi.symm
+  let q := rename σ p
+  have hq : q.totalDegree ≤ 2 := (totalDegree_rename_le σ p).trans hp
+  have hNorm (r : Polynomial 3) (τ : Equiv.Perm (Fin 3)) :
+      polydiskNorm (rename τ r) ≤ polydiskNorm r := by
+    simp only [polydiskNorm_eq_torusNorm]
+    refine iSup_le fun z => ?_
+    let zz : Torus 3 := ⟨z.val ∘ τ, fun j => z.property (τ j)⟩
+    rw [eval_rename]
+    exact le_iSup (fun t : Torus 3 => ENNReal.ofReal ‖eval t.val r‖) zz
+  have hBack : rename σ.symm q = p := by
+    dsimp only [q]
+    rw [rename_rename, show (σ.symm ∘ σ : Fin 3 → Fin 3) = id by funext j; simp, rename_id]
+    rfl
+  have hS : polydiskNorm q = polydiskNorm p := by
+    refine le_antisymm (hNorm p σ) ?_
+    rw [← hBack]
+    exact hNorm q σ.symm
+  obtain ⟨A,C,hA,hC,hbudget,hdom⟩ := pinnedSlice_last_torus_envelope hchart q hq
+  rw [hS] at hbudget
+  refine ⟨A,C,hA,hC,hbudget,fun z w => ?_⟩
+  let zz : Torus 3 := ⟨z.val ∘ σ.symm, fun j => z.property (σ.symm j)⟩
+  have hu : (Function.update zz.val (2 : Fin 3) w) ∘ σ = Function.update z.val i w := by
+    funext j
+    by_cases hj : σ j = 2
+    · have hj' : j = i := ((σ.eq_symm_apply).mpr hj).trans hi'
+      change Function.update zz.val (2 : Fin 3) w (σ j) = _
+      rw [hj,Function.update_self,hj',Function.update_self]
+    · have hj' : j ≠ i := fun h => hj (by rwa [h])
+      simp [zz,Function.comp_apply,Function.update_of_ne hj,Function.update_of_ne hj']
+  have h := hdom zz w
+  change ‖eval (Function.update zz.val (2 : Fin 3) w) (rename σ p)‖ ≤ _ at h
+  rwa [eval_rename,hu] at h
 
 /-- A uniform normalized scalar slice bound implies the unrestricted
 operator estimate for every tridisk polynomial of degree at most two. -/
