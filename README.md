@@ -22,13 +22,10 @@ See the [Theorem Index](Documentation/Theorem%20Index.md) for the correspondence
 
 ## Certificate map and replay
 
-The manuscript PDF embeds `certificates.zip`. Download the PDF, then extract the attachment with a PDF viewer that supports embedded files, or run the following from the repository root with Poppler's `pdfdetach`, `unzip`, and Python 3 (with `venv` and `pip`) installed:
+The exact replay scripts and data are checked into [`certificates/`](certificates/). From a local checkout, run the following from the repository root with Python 3 (including `venv` and `pip`):
 
 ```sh
-pdfdetach -savefile certificates.zip -o certificates.zip \
-  'Quadratic Schur–Agler Bounds & Uniform Separation On The Tridisk Research Manuscript.pdf'
-unzip certificates.zip -d certificate-replay
-cd certificate-replay
+cd certificates
 python3 -m venv .venv
 .venv/bin/python -m pip install numpy sympy
 .venv/bin/python verify_slice.py
@@ -44,7 +41,7 @@ Do not use `python -O`: the checkers use assertions. Once the dependencies are i
 | Theorem 4.2, symmetric large-mean cap | `symmetry.json` and `verify_symmetry.py`. | 329 vertices and 212 rectangles; cap strictly below `49/40`. The small-mean argument is analytic. |
 | Proposition 5.2, first exact pinned level | `pinned.json` and `verify_pinned.py`. | Scalar contact and level-four dual give squared value `448/3`; the level-three primal gives the strictly larger lower bound `15128787/100000`. |
 
-The archive README lists additional diagnostics. These Python replays check finite certificate data, not the analytic implications proved in the paper.
+The [replay README](certificates/README.md) lists additional diagnostics. These Python replays check finite certificate data, not the analytic implications proved in the paper.
 
 ### Lean certificate targets
 
